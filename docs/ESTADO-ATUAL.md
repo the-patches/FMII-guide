@@ -1,4 +1,4 @@
-# FMII-Recomp — estado técnico da v0.3.0
+# FMII-Recomp — estado técnico da v0.4.0
 
 ## Arte HD da expansão na 0.3.0
 
@@ -7,6 +7,8 @@
 ## Arte HD da expansão — More Cards 1.7
 
 - Foram importadas 246 artes a partir do More Cards 1.7 por correspondência de nome. Os PNGs ficam em `mod/textures/fmii-card-art-hd/`. O relatório `metadados/artes-hd-more-cards.json` identifica a origem e as 272 cartas da expansão que ainda aguardam arte HD.
+- Limites de cartas do FMII aplica os limites de cópias da ISO no Build Deck. Ao desativar, a regra original das peças do Exodia continua valendo.
+- ATK e DEF acima de 9.999 permite valores de até 32.767. Desativar a opção restaura o teto padrão de 9.999.
 - Texturas HD ativa as artes importadas na visualização ampliada e as miniaturas de 160 × 128, com a resolução interna acima de 1×. O recurso cobre apenas cartas adicionadas pelo FMII-Recomp.
 - Teste no Windows confirmou 246 artes registradas e a exibição de Dark Magician Girl nos dois modos. Os três objetos do mod foram compilados. Use `python scripts/import-more-cards-hd.py <pasta do More Cards>` para reproduzir a importação.
 
@@ -34,7 +36,7 @@ Consulte [COMECE-AQUI.md](COMECE-AQUI.md) para retomar o projeto.
 
 ## Versionamento e changelog
 
-- A cópia em `mod/` é a `0.3.0`, cujo pacote de distribuição fica em `releases/0.3.0/`. `CHANGELOG.md` registra as alterações desta etapa e alimenta a seção Changelog do guia.
+- A cópia em `mod/` é a `0.4.0`, cujo pacote de distribuição fica em `releases/0.4.0/`. `CHANGELOG.md` registra as alterações desta etapa e alimenta a seção Changelog do guia.
 - A release publicada 0.1.0 foi restaurada com o ZIP, o checksum e o leia-me originais. Seu SHA-256 é `ea2f2baec72fdf7c0d387d8a56abe27a979a4aca95e05c2ff95834b09a2ea3df`. O pacote de desenvolvimento anterior à correção do versionamento está em `D:\Codex\FMII-importacao\desenvolvimento-0.2.0\pacote-antes-do-versionamento\`.
 
 ## Drops atuais: FMII e originais ausentes, por correspondência
@@ -57,7 +59,7 @@ Os números desta seção registram o estado anterior à adoção da planilha.
 - As frações da ISO são anteriores aos filtros de entrega. Simon S/A-Pow soma 1.976 e cinco grupos B/C/D são vazios. O comportamento final desses casos e os filtros específicos da 1.3.2 precisam de validação em jogo. A versão 1.3.2 é a identificação informada pelo usuário, sem confirmação por string interna.
 - Os arquivos de drops, fichas de duelistas, manifesto e bibliotecas do desenvolvimento conferiram com a instalação. O guia passou em `--check`. Esta tarefa produziu dados de comparação.
 
-- **mod/** contém o pacote executável do mod. O HD é opcional, desativado por padrão nas configurações do mod. A instalação fica em D:\JOGOS RECOMPS\YU-GI-OH FORBIDDEN MEMORIES\yfm-redecomp-v0.3.1-preview.2\mods\FMII-Recomp.
+- **mod/** contém o pacote executável do mod. O HD vem ligado por padrão e pode ser desligado nas configurações do mod. A instalação fica em D:\JOGOS RECOMPS\YU-GI-OH FORBIDDEN MEMORIES\yfm-redecomp-v0.3.1-preview.2\mods\FMII-Recomp.
 - O catálogo tem 1.240 cartas. As 722 cartas do disco original continuam nos mesmos IDs. As 518 cartas adicionais do FMII usam arte e miniatura PNG em **mod/textures/cards/**. O Recomp gera os nomes. O mapa em **metadados/mapa-cartas-fmii.json** relaciona os 722 slots do FMII ao ID original ou à referência estável da carta adicional. As 25 variantes da auditoria de efeitos agora usam os IDs e as artes originais. Shadow Spell e Harpie's Feather Duster só recebem novo texto, pois os efeitos dos dois discos são equivalentes.
 - **mod/decks/** e **mod/drops/** têm um JSON por oponente, com o mesmo nome da ficha em **mod/duelists/**. Os decks dos oponentes usam as tabelas do FMII. Os drops combinam a planilha FMII com os originais ausentes nos duelistas de mesmo nome, com 2.048 pontos por rank. O roteamento de Kaiba e Pegasus em `source/effects/fmii-drops.c` é compatível com a substituição completa das tabelas. A quantidade de cartas sorteadas por vitória é configurada no cliente.
 - Auditoria dos 39 decks do FMII. As referências foram conferidas pelos nomes e os pesos de cada duelista somam 2.048. Kaiba usa o slot 15 do FMII e Pegasus o 17. Shine Palace aponta para Bright Castle, e 30,000-Year Whith Turtle aponta para 30,000-Year White Turtle. O hook de montagem do duelo faz Atem usar o próprio deck no slot 39, conforme o executável do FMII.
@@ -79,7 +81,7 @@ Os números desta seção registram o estado anterior à adoção da planilha.
 - **ELENCO.json** relaciona 39 slots do Free Duel a 34 personagens. Pastas de bustos usam o primeiro slot do personagem como prefixo.
 - **originais/** reúne as cenas nativas do FMII, as camadas, a extração de FMODGTAV.1, o executável PS1 de referência e o texto original. As referências dos bustos e retratos também ficam em bustos-hd/referencias/ e portraits-hd/referencias/.
 
-O roteiro ativo fica em mod/text/campaign.txt. A cópia de desenvolvimento usa os bustos nativos por padrão e carrega as substituições HD somente quando Texturas HD está ativado. Os BINs de compatibilidade fornecem dados de geometria e animação ao Recomp. Para validar HD, capture a janela composta pelo Recomp com MEMORIES_SDL_SCRIPT e MEMORIES_SCREENSHOT_DIR; a captura de VRAM do controle de testes não mostra as substituições HD. Converta as capturas BMP para RGB antes de redimensionar (o canal alfa da janela não é válido).
+O roteiro ativo fica em mod/text/campaign.txt. A cópia de desenvolvimento carrega as substituições HD por padrão e usa os bustos nativos quando Texturas HD está desativado. Os BINs de compatibilidade fornecem dados de geometria e animação ao Recomp. Para validar HD, capture a janela composta pelo Recomp com MEMORIES_SDL_SCRIPT e MEMORIES_SCREENSHOT_DIR; a captura de VRAM do controle de testes não mostra as substituições HD. Converta as capturas BMP para RGB antes de redimensionar (o canal alfa da janela não é válido).
 
 Os PNGs editáveis, as camadas e as prévias das cenas ficam em artes/. Os prompts e scripts de montagem ajudam a revisar e empacotar as artes. Para reproduzir os pixels exatos de uma geração por IA, preserve os PNGs atuais.
 
@@ -87,7 +89,7 @@ A cena 134 da versão 0.1.0 usa `artes/134-HD.png` e `artes/134-layer2-HD.png`. 
 
 ## Referências para manutenção visual
 
-- Os retratos têm bancos distintos para campanha e Free Duel. As fontes e os recortes estão em `portraits-hd/`.
+- Os retratos têm bancos distintos para campanha e Free Duel. As fontes e os recortes estão em `portraits-hd/`. O FMII tem prioridade nesses dois bancos quando Forbidden Memories HD está ativo. Ao desligar Texturas HD no FMII, os retratos continuam em resolução nativa.
 - A prévia em `caixa-dialogo-hd/PREVIA.png` recompõe as 11 peças da caixa de diálogo a partir das duas texturas HD e da geometria original.
 - A arte HD dos bustos da campanha voltou à base da API.63 após a API.64 perder definição em jogo. As correções posteriores de expressões foram aplicadas sobre essa base.
 - Há uma extração alternativa em `D:\Codex\FMII-importacao\bin-indicado`. Os arquivos têm hashes diferentes de `originais/dados-fmii/`. Use esta última pasta para reproduzir a importação oficial.
@@ -110,7 +112,7 @@ A cena 134 da versão 0.1.0 usa `artes/134-HD.png` e `artes/134-layer2-HD.png`. 
 
 - A análise em `metadados/android/VIABILIDADE.md` recomenda um único pacote PC/Android com objetos por plataforma e dados compartilhados. O objeto `fmii-recomp.aarch64-translated.o` agora foi compilado com o SDK Preview 2 e incluído em `mod/`. O código para PC também foi recompilado. A execução em Android ainda requer teste em aparelho/emulador.
 
-- O seletor `hd` (Texturas HD) tem padrão 0 e requer reinício. As entradas de `mod/textures/manifest.json` usam esse seletor. As fichas dos duelistas usam os bustos e retratos nativos do FMII presentes nos BINs de compatibilidade, com HD opcional pelo texture pack. As artes PNG das cartas adicionais continuam disponíveis como dados essenciais das cartas.
+- O seletor `hd` (Texturas HD) vem ativado por padrão e requer reinício. As entradas HD de `mod/textures/manifest.json` usam esse seletor. Os retratos nativos dos bancos de campanha e Free Duel também têm entradas próprias para garantir prioridade sobre o pacote HD original nos dois modos. Os BINs de compatibilidade mantêm os dados nativos. As artes PNG das cartas adicionais continuam disponíveis como dados essenciais das cartas.
 
 - Teste de inicialização em Windows concluído com HD desligado e ligado (120 frames por configuração, 1.240 cartas e 39 duelistas). O objeto Android tem ABI correta e 48 imports disponíveis. Registros em `metadados/android/`. Teste de campanha/duelo e execução no Android permanecem pendentes. O ZIP criado em `D:/Codex/FMII-importacao/android/` é de desenvolvimento para teste, sem publicar release 0.2.0.
 

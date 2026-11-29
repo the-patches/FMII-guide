@@ -1,5 +1,43 @@
 # Changelog
 
+## 0.4.0 — November 29, 2026
+
+- Gryphon Wing turns Harpie's Feather Duster against its caster's Spells and Traps. Available by password for 9,000 Starchips and limited to one copy in the player's deck.
+- Added five Traps inspired by The Duelists of the Roses: Anti Raigeki, Royal Decree, Mirror Wall, Gorgon's Eye, and White Hole. All five use the native in-duel activation animation, have native and HD artwork, and can be purchased by password. Gorgon's Eye triggers on a Defense Position attempt or when a player ends their turn with a defending monster. It then blocks new Defense Positions and switches the turn player's defending monsters to Attack Position at the end of their turn. The AI accounts for the ATK reduction when Mirror Wall is face up.
+- The new Traps' enlarged previews share the same display and fade timing. Continuous Traps stay on the field without burning.
+- The five new Traps use pink text. Player decks allow two copies of White Hole and one copy each of the other four.
+- Mai Valentine's deck now includes Mirror Wall with a weight of 90 and Gryphon Wing with a weight of 70.
+- Mai Valentine can drop Gryphon Wing at S/A-Tec with a weight of 1.
+- Thief King Bakura drops Gorgon's Eye, Teana 2nd drops White Hole, Seto Kaiba drops Anti Raigeki, and Zorc Necrophades drops Mirror Wall. Each drop has a weight of 1 at S/A-Tec.
+- Zorc Necrophades's deck includes Mirror Wall with a weight of 50.
+- Guardian Para's deck includes Mirror Wall with a weight of 20.
+- Mirror Wall keeps its pause, camera motion, and field flash each time it reduces ATK. The enlarged card appears only on reveal.
+- Maximillion Pegasus's deck now includes Gorgon's Eye with a weight of 30.
+- Mirror Wall and Gorgon's Eye each cost 25,000 Starchips when purchased by password.
+- Royal Decree costs 15,000 Starchips when purchased by password.
+- High Mage Atenza uses Royal Decree in his deck with a weight of 30 and can drop it at S/A-Tec with a weight of 1.
+- Seto Kaiba's deck now includes Anti Raigeki with a weight of 60.
+- White Hole joins the decks of Teana and Teana 2nd with weights of 80 and 50, respectively.
+- Yami Marik 2nd's deck now includes Anti Raigeki with a weight of 50 and Gorgon's Eye with a weight of 40.
+- Thief King Bakura's deck now includes Anti Raigeki and Gorgon's Eye with a weight of 30 each.
+- Duelists weigh visible threats, targets and life points when choosing spells and traps, including with AI Hard Mode turned off.
+- The AI prefers beatable face-up targets and limits attacks against face-down monsters to one per turn. This decision considers attacker ATK and remaining AI LP.
+- Hidden-card knowledge moves from Seto Kaiba to Maximillion Pegasus and is also granted to Pharaoh Atem.
+- The AI checks whether attack Traps can affect the opposing monster. Pyramid of Light gains priority against Egyptian Gods.
+- Egyptian Gods are immune to Mirror Wall's ATK reduction and Gorgon's Eye's Defense Position restriction.
+- Riryoku takes half the opponent's LP and adds that amount to the equipped monster's ATK and DEF.
+- HD Textures are enabled by default on new installations.
+- Free Duel and campaign portraits now work alongside Forbidden Memories HD, even when FMII HD Textures is off.
+- 34 cards now have a one- or two-copy limit, shown in Build Deck and the guide. Turn off the FMII deck limits setting to restore the standard rules.
+- Mod settings let players turn off FMII tactical AI and toggle recovery above 9,999 LP. The extended 32,767 LP cap is on by default.
+- AI, deck limits, LP, ATK and DEF options are available in the FMII-Recomp Settings tab.
+- ATK and DEF can exceed 9,999 and reach 32,767. Turn off the extended ATK/DEF setting to restore the standard cap.
+- Moved the Holactie the Creator of Light Ritual Card drop from Zorc Necrophades to Pharaoh Atem's S/A-Tec pool. The Winged Dragon of Ra and Obelisk the Tormentor now each have a weight of 20 in Atem's deck.
+
+- Added 1774 × 887 HD artwork for scene 108, with separate background and overlay layers.
+
+- Restored Spellbinding Circle's animation. It still reduces the ATK and DEF of opposing monsters on the field by 700.
+
 ## 0.3.0 — November 22, 2026
 
 - Restored Horakhty's original description. Its ATK and DEF are now 0, and its instant-win effect still applies.
@@ -42,6 +80,7 @@
 
 - Extended 42 FMII Equip cards to original monsters absent from FMII, adding 3,253 compatible pairs.
 - Compatibility considers type, attribute, level, ATK, ritual, or card family, preserving existing FMII targets, exceptions, and bonuses.
+- Hidden-card knowledge moves from Seto Kaiba to Maximillion Pegasus and is also granted to Pharaoh Atem.
 - Riryoku and Megamorph now accept all 1,068 eligible monsters. Gearfried the Iron Knight remains excluded.
 
 ### Passwords and Shop

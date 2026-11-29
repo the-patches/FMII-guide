@@ -20,16 +20,23 @@ GUIDE = ROOT / 'guia'
 WORK = ROOT.parent / 'FMII-importacao'
 EDITOR = WORK / 'Yu-Gi-Oh-Forbidden-Memories-Recompiled-0.3.1-preview.2/tools/pc'
 DISC = ROOT.drive + '/JOGOS ISOS/Yu-Gi-Oh! - Forbidden Memories.bin'
+ORIGINAL_HD = Path(ROOT.drive + '/JOGOS RECOMPS/YU-GI-OH FORBIDDEN MEMORIES'
+                   '/yfm-redecomp-v0.3.1-preview.2/mods/assets-hd/textures')
 TOTAL = 2048
 ORIGINAL_ART = 'assets/cartas-originais'
+GUIDE_DESCRIPTIONS = {
+    '672': "Destroys all Spell, Equip, Ritual, and Trap cards on your opponent's field.",
+}
 GOD_TRAP_NOTE = (
-    'Imune a armadilhas de destruição, como Mirror Force. Pyramid of Light é a exceção '
-    'e pode destruir esta carta quando ela ataca. Armadilhas que não destroem, como '
-    'Negate Attack e Magic Cylinder, ainda podem ativar.'
+    'Ao atacar, é imune a armadilhas de destruição como Mirror Force. '
+    'Mirror Wall e Gorgon’s Eye também não afetam esta carta. '
+    'Pyramid of Light pode destruir esta carta, e armadilhas como Negate Attack '
+    'e Magic Cylinder ainda podem ser ativadas.'
 )
 GOD_TRAP_NOTE_EN = (
-    'Immune to destructive traps such as Mirror Force. Pyramid of Light can destroy '
-    'this card when it attacks. Non-destructive traps such as Negate Attack and Magic Cylinder can still activate.'
+    'When attacking, this card is immune to destructive traps such as Mirror Force. '
+    'Mirror Wall and Gorgon’s Eye do not affect this card. '
+    'Pyramid of Light can destroy it, and traps such as Negate Attack and Magic Cylinder can still activate.'
 )
 EFFECT_NOTES = {
     'fmii-recomp:fmii-670:1': 'Enquanto Jinzo estiver com a face para cima no campo, '
@@ -38,6 +45,11 @@ EFFECT_NOTES = {
     'fmii-recomp:fmii-698:1': GOD_TRAP_NOTE,
     'fmii-recomp:fmii-699:1': GOD_TRAP_NOTE,
     'fmii-recomp:fmii-700:1': GOD_TRAP_NOTE,
+    'fmii-recomp:fmii-723:1': 'Depois da ativação da armadilha, o Raigeki atinge os monstros de quem lançou a magia.',
+    'fmii-recomp:fmii-726:1': 'Ativa na primeira tentativa de pôr um monstro em defesa ou quando alguém encerra o turno com um monstro em defesa. '
+                              'Enquanto estiver ativa, bloqueia novas mudanças para defesa dos dois lados. '
+                              'Ao passar o turno, os monstros em defesa de quem passou mudam para ataque.',
+    'fmii-recomp:fmii-727:1': 'O Dark Hole segue com a animação normal e destrói apenas as cartas de quem lançou a magia.',
 }
 EFFECT_NOTES_EN = {
     'fmii-recomp:fmii-670:1': 'Neither player can activate destructive traps while Jinzo is face up on the field.',
@@ -45,6 +57,28 @@ EFFECT_NOTES_EN = {
     'fmii-recomp:fmii-698:1': GOD_TRAP_NOTE_EN,
     'fmii-recomp:fmii-699:1': GOD_TRAP_NOTE_EN,
     'fmii-recomp:fmii-700:1': GOD_TRAP_NOTE_EN,
+    'fmii-recomp:fmii-723:1': 'After the trap activates, Raigeki strikes the monsters on its caster’s side.',
+    'fmii-recomp:fmii-726:1': 'Activates on the first attempt to put a monster in Defense Position or when a player ends their turn with a defending monster. '
+                              'While active, it prevents either player from putting monsters in Defense Position. '
+                              'At the end of each turn, that turn player’s defending monsters switch to Attack Position.',
+    'fmii-recomp:fmii-727:1': 'Dark Hole plays its usual animation and destroys only the cards on its caster’s side.',
+}
+GOD_TRAP_NOTE_ES = (
+    'Al atacar, esta carta es inmune a trampas destructivas como Mirror Force. '
+    'Mirror Wall y Gorgon’s Eye tampoco la afectan. Pyramid of Light puede destruirla, '
+    'y trampas como Negate Attack y Magic Cylinder aún pueden activarse.'
+)
+EFFECT_NOTES_ES = {
+    'fmii-recomp:fmii-670:1': 'Mientras Jinzo esté boca arriba en el campo, ningún jugador puede activar trampas destructivas.',
+    'fmii-recomp:fmii-696:1': 'Quien invoque a Horakhty boca arriba gana el duelo de inmediato.',
+    'fmii-recomp:fmii-698:1': GOD_TRAP_NOTE_ES,
+    'fmii-recomp:fmii-699:1': GOD_TRAP_NOTE_ES,
+    'fmii-recomp:fmii-700:1': GOD_TRAP_NOTE_ES,
+    'fmii-recomp:fmii-723:1': 'Cuando se activa la trampa, Raigeki alcanza a los monstruos de quien lanzó la magia.',
+    'fmii-recomp:fmii-726:1': 'Se activa cuando alguien intenta poner un monstruo en defensa o termina su turno con un monstruo en defensa. '
+                              'Mientras esté activa, impide que ambos jugadores pongan monstruos en defensa. '
+                              'Al terminar un turno, los monstruos en defensa del jugador activo pasan a ataque.',
+    'fmii-recomp:fmii-727:1': 'Dark Hole conserva su animación habitual y solo destruye las cartas de quien lanzó la magia.',
 }
 
 
@@ -70,7 +104,7 @@ def read(path):
     return json.loads(path.read_text(encoding='utf-8-sig'))
 
 
-def publish_assets(cards, duelists, published_version, check):
+def publish_assets(cards, duelists, published_version, check, original_hd):
     """Keep every published resource inside guia; never delete unowned files."""
     exported = {}
 
@@ -96,6 +130,18 @@ def publish_assets(cards, duelists, published_version, check):
         return relative
 
     for card in cards:
+        card['detailArt'] = None
+        if card['art'] == original_art_path(card['id']):
+            name = f"card-{card['id']:03}.png"
+            source = original_hd / name
+            if source.is_file():
+                card['detailArt'] = put(source, f'assets/cartas-originais-hd/{name}')
+        elif card['art'] and card['art'].startswith('../mod/textures/cards/'):
+            name = Path(card['art']).name
+            relative = f'textures/fmii-card-art-hd/{name}'
+            source = MOD / relative
+            if source.is_file():
+                card['detailArt'] = put(source, f'assets/mod/{relative}')
         for field in ('art', 'thumbnail'):
             value = card[field]
             if value and value.startswith('../mod/'):
@@ -109,6 +155,7 @@ def publish_assets(cards, duelists, published_version, check):
     put(ROOT / 'scripts/guide.js', 'assets/guide.js')
     put(ROOT / 'scripts/guide-language.js', 'assets/guide-language.js')
     put(ROOT / 'artes/campaign-opening-logo-HD.png', 'assets/ui/logo.png')
+    put(ROOT / 'artes/olho-do-milenio.webp', 'assets/ui/olho-do-milenio.webp')
     put(MOD / 'textures/scenes/campaign-opening/wall.png', 'assets/ui/wall.png')
     put(ROOT / 'ESTADO-ATUAL.md', 'docs/ESTADO-ATUAL.md')
     put(ROOT / 'scripts/guide-README.md', 'README.md')
@@ -192,6 +239,7 @@ def drop_pool(retail, edits, replace=False):
 
 
 def card_catalog(m, base, definitions):
+    deck_limits = read(ROOT / 'metadados/limites-deck-fmii.json')
     entries = {c['replace']: c for c in m['cards'] if isinstance(c.get('replace'), int)}
     frames = {ref: frame for ref, _, _, frame in card_frame_entries(m)}
     text_colors = {c['card']: c.get('name') for c in m.get('card_text_colors', {}).get('cards', [])}
@@ -215,8 +263,10 @@ def card_catalog(m, base, definitions):
         art = entry.get('art')
         thumbnail = entry.get('thumbnail')
         guide_art = f'../mod/{art}' if art else (original_art_path(id) if ref.isdecimal() else None)
-        cards.append(dict(id=id, ref=ref, name=name, description=display(value('description', '')),
+        description = GUIDE_DESCRIPTIONS.get(ref, display(value('description', '')))
+        cards.append(dict(id=id, ref=ref, name=name, description=description,
                           effectNote=EFFECT_NOTES.get(ref), effectNoteEn=EFFECT_NOTES_EN.get(ref),
+                          effectNoteEs=EFFECT_NOTES_ES.get(ref),
                           type=kind, attribute=named(value('attribute'), definitions.ATTRIBUTE_NAMES),
                           attack=value('attack') if monster else None, defense=value('defense') if monster else None,
                           level=value('level') if monster else None,
@@ -224,6 +274,7 @@ def card_catalog(m, base, definitions):
                           art=guide_art, thumbnail=f'../mod/{thumbnail}' if thumbnail else guide_art,
                           frame=entry.get('frame'), frameColor=native_frame(declaration, effect, kind),
                           correctedSpelling=corrected_spelling(ref, name),
+                          deckLimit=1 if ref in {'17', '18', '19', '20', '21'} else deck_limits.get(ref),
                           nameColor=text_colors.get(int(ref) if ref.isdecimal() else ref),
                           password=password.get('password') or None,
                           starchips=password.get('starchips') if password.get('password') else None,
@@ -240,6 +291,8 @@ def card_catalog(m, base, definitions):
             id = len(cards) + 1
             refs[ref] = id
             collect(id, ref, None, entry)
+    if deck_limits.keys() - refs.keys():
+        raise ValueError(f'Unknown cards in deck limits: {deck_limits.keys() - refs.keys()}')
     return cards, refs
 
 
@@ -369,7 +422,7 @@ def opponents(base, refs):
             weights, empty = drop_pool(base.pools[retail_id][key],
                                        card_weights, replace=replace)
             drops.append({'rank': label, 'cards': weights, 'empty': empty})
-        duelists.append({'id': id, 'name': entry['name'], 'portrait': entry.get('portrait', f'textures/portraits/free-duel-{id:02}.png'),
+        duelists.append({'id': id, 'name': entry['name'], 'hiddenSight': entry.get('ai', {}).get('sight', False), 'portrait': entry.get('portrait', f'textures/portraits/free-duel-{id:02}.png'),
                          'deck': [[refs[ref], w] for ref, w in deck.items()], 'drops': drops})
     return duelists
 
@@ -391,6 +444,7 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--editor', type=Path, default=EDITOR, help='Recomp source tools/pc directory')
     cli.add_argument('--disc', type=Path, default=DISC, help='Retail US BIN, read only')
+    cli.add_argument('--original-hd', type=Path, default=ORIGINAL_HD, help='Forbidden Memories HD textures directory')
     cli.add_argument('--check', action='store_true', help='Fail if the existing guide is stale')
     args = cli.parse_args()
     sys.path.insert(0, str(args.editor))
@@ -427,10 +481,11 @@ def main():
                 development='-' in m['version'], publishedVersion=published_version,
                 changelog=changelog_html(ROOT / 'CHANGELOG.md'),
                 changelogEn=changelog_html(ROOT / 'scripts/guide-changelog.en.md'),
+                changelogEs=changelog_html(ROOT / 'scripts/guide-changelog.es.md'),
                 originalStarter=retail_starter(retail.wa, gamedata.STARTER_BASE),
                 conflicts=conflicting_fusions(disc, gamedata, base, refs, fusions),
                 duelists=opponents(base, refs), campaign=campaign())
-    publish_assets(cards, data['duelists'], published_version, args.check)
+    publish_assets(cards, data['duelists'], published_version, args.check, args.original_hd)
     payload = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
     template = (ROOT / 'scripts/guide-template.html').read_text(encoding='utf-8')
     for token, asset in (('__GUIDE_CSS__', 'guide.css'), ('__GUIDE_LANGUAGE_JS__', 'guide-language.js'),
