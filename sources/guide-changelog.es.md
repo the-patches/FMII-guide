@@ -1,7 +1,29 @@
 # Historial de cambios
 
+## 0.5.0 - 4 de diciembre de 2026
+
+- Las descripciones de Heart of Clear Water y Obelisk the Tormentor caben en las ocho líneas de la carta. El panel de mods muestra correctamente los acentos de la descripción de FMII-Recomp.
+- Arrows-Hand de Dinothebear está desactivado por defecto. Al activarlo, un guante sustituye las flechas del duelo y muestra el rango con estrellas (S: 3, A: 2, B/C/D: 1).
+- Heart of Clear Water describe sus objetivos con 1.000 ATK o menos, la excepción para los monstruos que aceptan cualquier equipo del FMII y la protección contra trampas destructivas de ataque. Gagagigo the Risen, Relinquished, Mystical Beast of Serket y Obelisk the Tormentor indican su compatibilidad.
+- Con el Coleccionista, Smart Drops aún puede sortear copias R, SR y UR del mismo rango cuando las cartas comunes alcanzan el límite. Solo entran las rarezas habilitadas con espacio para otra copia.
+- En el baúl, la carta original y sus variantes R, SR y UR quedan juntas cuando varias cartas empatan y comparten la misma clave de nombre.
+- El límite de copias del mazo suma la carta original y sus versiones R, SR y UR del Coleccionista. El baúl muestra el recuento combinado para las cartas limitadas por el FMII.
+- Las copias R, SR y UR del Coleccionista usan los efectos de la carta original del FMII y el Coleccionista regenera su complemento al detectar esta versión. Las rarezas cuentan para efectos por nombre, como King of the Skull Servants y Chain Destruction, y como tributos de Polymerization.
+- La IA considera la bonificación real de United We Stand y evita equiparla si no aumentaría el ATK ni la DEF. El filtro de la IA conserva Fusion Helper.
+- Smart Drops está desactivado de forma predeterminada. Al activarlo, filtra las cartas por cantidad de copias, puede recurrir al rango B/C/D y convierte los sorteos agotados en StarChips. Basado en Smart Drops + StarChips 1.1.2 de jonasfelix92.
+- Reconstruidos a 4× los bustos HD de la campaña a partir de los sprites del disco de FMII, con las poses, el habla y el parpadeo originales.
+- El duelo opcional contra Pharaoh Atem vuelve a estar disponible tras los créditos de la campaña.
+- El rival sorteado en el Desafío del Palacio aparece a la derecha, junto al presentador.
+- El Desafío del Palacio ahora exige 40 victorias en Duelo Libre contra Zorc Necrophades.
+- FMII-Recomp incluye la opción Dual Play, desactivada por defecto. Cada lado puede jugar un Monstruo y una carta de apoyo por turno. La integración se basa en Dual Play 0.5.20 de jonasfelix92.
+- Las seis trampas nuevas dejan de heredar las fusiones de Invisible Wire y siguen siendo compatibles con Fusion Helper.
+
 ## 0.4.0 — 29 de noviembre de 2026
 
+- Al revelarse Gorgon's Eye al final del turno, su carta ampliada conserva su posición y Mirror Wall deja de emitir un destello fuera del combate.
+- Los duelistas que no pueden ver cartas ocultas siguen la decisión original de la IA al atacarlas, sin un mínimo extra de ATK ni un límite adicional de ataques por turno.
+- La IA mejorada puede poner sus monstruos en defensa en vez de pasar cuando se enfrenta a monstruos boca abajo en posición de ataque. Usa la posición visible de las cartas.
+- Si la IA mejorada cancela un ataque contra un objetivo visible más fuerte y no encuentra otra opción segura, intenta poner al monstruo en defensa. El intento puede revelar Gorgon's Eye.
 - Gryphon Wing vuelve Harpie's Feather Duster contra las Magias y Trampas de quien la lanzó. Se compra con contraseña por 9.000 Star Chips y está limitada a una copia en el mazo del jugador.
 - Se añadieron cinco Trampas inspiradas en The Duelists of the Roses: Anti Raigeki, Royal Decree, Mirror Wall, Gorgon's Eye y White Hole. Las cinco usan la animación de activación del juego, tienen ilustraciones en resolución nativa y HD, y se compran con contraseña. Gorgon's Eye se activa al intentar poner un monstruo en defensa o al terminar un turno con un monstruo en defensa. Impide nuevos cambios a defensa y, al acabar el turno, pone en ataque a los monstruos en defensa del jugador activo. La IA tiene en cuenta la reducción de ATK de Mirror Wall cuando está boca arriba.
 - Las vistas ampliadas de las nuevas Trampas tienen la misma duración en pantalla y se desvanecen al mismo ritmo. Las Trampas permanentes se quedan en el campo sin quemarse.
@@ -21,7 +43,6 @@
 - El mazo de Yami Marik 2nd incluye Anti Raigeki con peso 50 y Gorgon's Eye con peso 40.
 - El mazo de Thief King Bakura incluye Anti Raigeki y Gorgon's Eye con peso 30 cada una.
 - Al elegir Magias y Trampas, los duelistas valoran las amenazas visibles, los posibles objetivos y los puntos de vida incluso con AI Hard Mode desactivado.
-- La IA prefiere atacar a monstruos boca arriba que pueda vencer y limita a uno por turno los ataques contra monstruos boca abajo. La decisión tiene en cuenta el ATK del atacante y los LP restantes de la IA.
 - La capacidad de ver cartas ocultas pasa de Seto Kaiba a Maximillion Pegasus y también se añade a Pharaoh Atem.
 - La IA comprueba si una Trampa de ataque puede afectar al monstruo rival. Pyramid of Light tiene prioridad contra los dioses egipcios.
 - Los dioses egipcios son inmunes a la reducción de ATK de Mirror Wall y a la restricción de defensa de Gorgon's Eye.

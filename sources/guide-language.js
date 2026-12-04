@@ -1,5 +1,8 @@
 'use strict';
 const ENGLISH = {
+  "Em Mods > FMII-Recomp > Settings, ative Arrows-Hand e reinicie. Ajuste separadamente o tamanho da luva nas cartas e no campo. Desative o Arrows-Hand independente ao usar a opção integrada.": "In Mods > FMII-Recomp > Settings, enable Arrows-Hand and restart. You can separately adjust the glove size over cards and on the field. Disable the standalone Arrows-Hand mod when using the integrated option.",
+  "Em Mods > FMII-Recomp > Settings, ative Smart Drops e reinicie. Os ajustes só se aplicam com o recurso ligado. Os padrões são 3 cópias somando baú, deck e recompensas desta vitória, tentativa no rank B/C/D do mesmo duelista e 5 StarChips por sorteio esgotado, com teto de 999.999. As chances desta página mostram os pesos antes do filtro. Desative o Smart Drops independente ao usar a opção integrada.": "In Mods > FMII-Recomp > Settings, enable Smart Drops and restart. The settings apply while Smart Drops is on. The defaults are 3 copies across the trunk, deck and this win’s rewards, fallback to the same duelist’s B/C/D rank, and 5 StarChips per exhausted draw, capped at 999,999. This page shows the weights before filtering. Disable the standalone Smart Drops mod when using the integrated option.",
+  "A cada rodada, o jogo sorteia um dos 39 duelistas e um terreno. O sorteio tem pesos diferentes, e um duelista pode se repetir. Cada vitória dá os drops e os Star Chips normais do rank. Uma derrota encerra a tentativa sem o bônus de conclusão.": "Each round draws one of the 39 duelists and a terrain. Duelists have different odds and can appear more than once. Each win awards normal rank-based card drops and Star Chips. A loss ends the run without the completion bonus.",
   "Guia do FMII-Recomp": "FMII-Recomp Guide",
   "Consulte cartas, receitas e recompensas da expansão de Forbidden Memories II.": "Browse cards, recipes, and duel rewards in the Forbidden Memories II expansion.",
   "Seções do guia": "Guide sections",
@@ -118,6 +121,9 @@ const ENGLISH = {
   "Desafio do Palácio e requisitos": "Palace Challenge and Requirements",
   "O desafio acontece na campanha. A entrada exige {wins} vitórias contra {duelist}. São {rounds} duelos e a recompensa de conclusão é de {reward} star chips.": "The challenge takes place in the campaign. To enter, win {wins} duels against {duelist}. Complete {rounds} duels to earn {reward} Star Chips.",
   "Duelos e saídas do roteiro": "Story Duels and Outcomes",
+  "Depois de vencer {zorc} e passar pelos créditos, você pode aceitar ou recusar o duelo contra {atem}.": "After defeating {zorc} and going through the credits, you can accept or decline the duel against {atem}.",
+  "O duelo opcional contra Pharaoh Atem volta a aparecer após os créditos da campanha.": "The optional duel against Pharaoh Atem returns after the campaign credits.",
+  "O Olho do Milênio volta a aparecer com o desenho correto na cena 134 em HD.": "The Millennium Eye appears with the correct design in HD scene 134.",
   "Índice na ordem dos arquivos de diálogo. A ordem de jogo depende das escolhas da campanha. Os valores das saídas são índices de cena em hexadecimal.": "Entries are listed in dialogue file order. Play order depends on campaign choices. Outcome values are hexadecimal scene IDs.",
   "Diálogo": "Dialogue",
   "Duelista do roteiro": "Story Duelist",
@@ -143,6 +149,9 @@ const ENGLISH = {
 };
 
 const SPANISH = {
+  "Em Mods > FMII-Recomp > Settings, ative Arrows-Hand e reinicie. Ajuste separadamente o tamanho da luva nas cartas e no campo. Desative o Arrows-Hand independente ao usar a opção integrada.": "En Mods > FMII-Recomp > Settings, activa Arrows-Hand y reinicia. Puedes ajustar por separado el tamaño del guante sobre las cartas y en el campo. Desactiva el mod Arrows-Hand independiente al usar la opción integrada.",
+  "Em Mods > FMII-Recomp > Settings, ative Smart Drops e reinicie. Os ajustes só se aplicam com o recurso ligado. Os padrões são 3 cópias somando baú, deck e recompensas desta vitória, tentativa no rank B/C/D do mesmo duelista e 5 StarChips por sorteio esgotado, com teto de 999.999. As chances desta página mostram os pesos antes do filtro. Desative o Smart Drops independente ao usar a opção integrada.": "En Mods > FMII-Recomp > Settings, activa Smart Drops y reinicia. Los ajustes se aplican mientras Smart Drops está activado. Los valores predeterminados son 3 copias entre el baúl, el mazo y las recompensas de esta victoria, recurso al rango B/C/D del mismo duelista y 5 StarChips por sorteo agotado, con un límite de 999.999. Esta página muestra los pesos antes del filtro. Desactiva el mod Smart Drops independiente al usar la opción integrada.",
+  "A cada rodada, o jogo sorteia um dos 39 duelistas e um terreno. O sorteio tem pesos diferentes, e um duelista pode se repetir. Cada vitória dá os drops e os Star Chips normais do rank. Uma derrota encerra a tentativa sem o bônus de conclusão.": "En cada ronda se sortea uno de los 39 duelistas y un terreno. Las probabilidades varían y un duelista puede repetirse. Cada victoria otorga las cartas y los Star Chips habituales según el rango. Una derrota termina el intento sin la bonificación final.",
   "Guia do FMII-Recomp": "Guía de FMII-Recomp",
   "Consulte cartas, receitas e recompensas da expansão de Forbidden Memories II.": "Consulta las cartas, recetas y recompensas de duelo de la expansión de Forbidden Memories II.",
   "Seções do guia": "Secciones de la guía",
@@ -261,6 +270,9 @@ const SPANISH = {
   "Desafio do Palácio e requisitos": "Desafío del Palacio y requisitos",
   "O desafio acontece na campanha. A entrada exige {wins} vitórias contra {duelist}. São {rounds} duelos e a recompensa de conclusão é de {reward} star chips.": "El desafío tiene lugar en la campaña. Para entrar, consigue {wins} victorias contra {duelist}. Completa {rounds} duelos para ganar {reward} Star Chips.",
   "Duelos e saídas do roteiro": "Duelos y resultados de la historia",
+  "Depois de vencer {zorc} e passar pelos créditos, você pode aceitar ou recusar o duelo contra {atem}.": "Tras derrotar a {zorc} y pasar los créditos, puedes aceptar o rechazar el duelo contra {atem}.",
+  "O duelo opcional contra Pharaoh Atem volta a aparecer após os créditos da campanha.": "El duelo opcional contra Pharaoh Atem vuelve después de los créditos de la campaña.",
+  "O Olho do Milênio volta a aparecer com o desenho correto na cena 134 em HD.": "El Ojo del Milenio aparece con el diseño correcto en la escena 134 en HD.",
   "Índice na ordem dos arquivos de diálogo. A ordem de jogo depende das escolhas da campanha. Os valores das saídas são índices de cena em hexadecimal.": "Las entradas siguen el orden de los archivos de diálogo. El orden de juego depende de las decisiones de la campaña. Los resultados identifican las escenas en hexadecimal.",
   "Diálogo": "Diálogo",
   "Duelista do roteiro": "Duelista de la historia",

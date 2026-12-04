@@ -1,7 +1,29 @@
 # Changelog
 
+## 0.5.0 - December 4, 2026
+
+- The descriptions of Heart of Clear Water and Obelisk the Tormentor fit in the card view’s eight lines. The FMII-Recomp description in the Mods panel displays accents correctly.
+- Arrows-Hand by Dinothebear is off by default. When enabled, a glove replaces the duel arrows and shows the current rank with stars (S: 3, A: 2, B/C/D: 1).
+- Heart of Clear Water describes its targets with 1,000 ATK or less, the exception for monsters that can use any FMII Equip Card, and protection from destructive attack traps. Gagagigo the Risen, Relinquished, Mystical Beast of Serket, and Obelisk the Tormentor list their Equip compatibility.
+- With Collector, Smart Drops can still draw R, SR and UR variants from the same rank once common cards reach the cap. Only enabled rarities with room for another copy enter the draw.
+- In the trunk, the original card and its R, SR, and UR variants stay together when cards share the same sort value and name key.
+- Deck limits count the original card and its Collector R, SR, and UR variants together. The trunk shows the combined count for cards limited by FMII.
+- Collector R, SR and UR copies use the original FMII card effects and Collector refreshes its add-on when it detects this version. Rarities count for named-card effects such as King of the Skull Servants and Chain Destruction, and as Polymerization tributes.
+- The AI considers United We Stand’s actual bonus and skips equipping it when it would give no ATK or DEF. The AI filter preserves Fusion Helper.
+- Smart Drops is off by default. When enabled, it filters card drops by copy count, can fall back to B/C/D rank and converts exhausted draws into StarChips. Based on Smart Drops + StarChips 1.1.2 by jonasfelix92.
+- Rebuilt the campaign’s HD busts at 4× from the FMII disc sprites, preserving the original poses, speech, and blinking.
+- The optional duel against Pharaoh Atem is available again after the campaign credits.
+- The selected Palace Challenge opponent enters on the right, alongside the host.
+- The Palace Challenge now requires 40 Free Duel wins against Zorc Necrophades.
+- FMII-Recomp adds an optional Dual Play setting, off by default. Each side can play one Monster and one Support card per turn. The integration is based on Dual Play 0.5.20 by jonasfelix92.
+- The six new Traps no longer inherit Invisible Wire's fusions and remain compatible with Fusion Helper.
+
 ## 0.4.0 — November 29, 2026
 
+- When Gorgon's Eye is revealed at the end of a turn, its enlarged card stays in position and Mirror Wall no longer flashes outside combat.
+- Duelists without hidden-card knowledge keep the original AI decision for attacking hidden targets, with no added ATK minimum or per-turn attack limit.
+- Improved AI can put its monsters in Defense Position instead of passing when facing face-down Attack Position monsters. It uses their visible battle position.
+- When improved AI cancels an attack against a stronger visible target and finds no safe alternative, it tries to put the monster in Defense Position. This attempt can reveal Gorgon's Eye.
 - Gryphon Wing turns Harpie's Feather Duster against its caster's Spells and Traps. Available by password for 9,000 Starchips and limited to one copy in the player's deck.
 - Added five Traps inspired by The Duelists of the Roses: Anti Raigeki, Royal Decree, Mirror Wall, Gorgon's Eye, and White Hole. All five use the native in-duel activation animation, have native and HD artwork, and can be purchased by password. Gorgon's Eye triggers on a Defense Position attempt or when a player ends their turn with a defending monster. It then blocks new Defense Positions and switches the turn player's defending monsters to Attack Position at the end of their turn. The AI accounts for the ATK reduction when Mirror Wall is face up.
 - The new Traps' enlarged previews share the same display and fade timing. Continuous Traps stay on the field without burning.
@@ -21,7 +43,6 @@
 - Yami Marik 2nd's deck now includes Anti Raigeki with a weight of 50 and Gorgon's Eye with a weight of 40.
 - Thief King Bakura's deck now includes Anti Raigeki and Gorgon's Eye with a weight of 30 each.
 - Duelists weigh visible threats, targets and life points when choosing spells and traps, including with AI Hard Mode turned off.
-- The AI prefers beatable face-up targets and limits attacks against face-down monsters to one per turn. This decision considers attacker ATK and remaining AI LP.
 - Hidden-card knowledge moves from Seto Kaiba to Maximillion Pegasus and is also granted to Pharaoh Atem.
 - The AI checks whether attack Traps can affect the opposing monster. Pyramid of Light gains priority against Egyptian Gods.
 - Egyptian Gods are immune to Mirror Wall's ATK reduction and Gorgon's Eye's Defense Position restriction.

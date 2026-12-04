@@ -9332,16 +9332,16 @@
     "bytes": 344308
   },
   "assets/guide.css": {
-    "sha256": "3b5736bc756e59a931eabef0b809407a7383b25bb7256586ee579d8e8dc929dc",
-    "bytes": 6918
+    "sha256": "14448db26e0618712cea5246f5702de90be164a3af589eaf8790f6478b556ebf",
+    "bytes": 8160
   },
   "assets/guide.js": {
-    "sha256": "3a37319635aa29ce25a161e31df9b4d7ff7da6165a5c631859c8106286942d75",
-    "bytes": 31462
+    "sha256": "f07cd993056fd4a06fdc19bcbfc156f6a12a42c0ca3d04bb79c1f9695aa6cea7",
+    "bytes": 36011
   },
   "assets/guide-language.js": {
-    "sha256": "7632912c1913e2a8783b131eff5cdc2578a489d58757f9c58810809c25d33f92",
-    "bytes": 23443
+    "sha256": "6d1c9efa172d72b94197224d997192c8a766965a9c1f5816c6f91729ab059608",
+    "bytes": 28339
   },
   "assets/ui/logo.png": {
     "sha256": "e261111c6ea7f88397cc3154a88322aac90ca8e7bbc082da9ac0e791807ff5ef",
@@ -9355,16 +9355,12 @@
     "sha256": "d312bdf3594f3877203054983c8c4eb356dcccd57c7d42b7db836475370b1a7d",
     "bytes": 2271328
   },
-  "docs/ESTADO-ATUAL.md": {
-    "sha256": "8e539d3c4826cb35273235017118ba7933e36aa565d5b1b323d198784426932b",
-    "bytes": 26371
-  },
   "README.md": {
     "sha256": "b5cc1e6cfcb34102ef6c5708573cc0e5c3d68d28dfbdc55cf4d7ed7f10cd4c7a",
     "bytes": 2578
   },
-  "docs/LEIA-ME-0.4.0.md": {
-    "sha256": "1bd6940ced46a06c0705318f372228b4fd624e3c344841abd8fe9fbd23ab56cf",
-    "bytes": 3549
+  "docs/LEIA-ME-0.5.0.md": {
+    "sha256": "6f44f3b3a1eee7b7acf484e86eb7d239d14ddbd670125a4f20667c9cdb2b0b16",
+    "bytes": 4571
   }
 }

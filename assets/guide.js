@@ -79,39 +79,56 @@ function download(name, headers, rows) {
   setTimeout(()=>URL.revokeObjectURL(url),1500);
 }
 let activePager;
+function sortRows(rows, values, column, direction) {
+  const collator = new Intl.Collator(language, {numeric:true, sensitivity:'base'});
+  return rows.map(item=>({item,value:values(item)[column]})).sort((a,b)=>{
+    const emptyA = a.value == null || a.value === '', emptyB = b.value == null || b.value === '';
+    if (emptyA || emptyB) return Number(emptyA) - Number(emptyB);
+    const order = typeof a.value === 'number' && typeof b.value === 'number'
+      ? a.value-b.value : collator.compare(String(a.value),String(b.value));
+    return direction * order;
+  }).map(entry=>entry.item);
+}
+function bindSortHeaders(area, names, sortColumn, direction, sort) {
+  area.querySelectorAll('thead th').forEach((header,column)=>{
+    const selected = sortColumn === column;
+    const next = selected && direction === 1 ? 'decrescente' : 'crescente';
+    header.setAttribute('aria-sort', selected ? (direction === 1 ? 'ascending' : 'descending') : 'none');
+    header.innerHTML = `<button class="sort-column" type="button" aria-label="${escapeHtml(t('{column}: ordenar em ordem {direction}',{column:t(names[column]),direction:t(next)}))}">${escapeHtml(t(names[column]))}<span aria-hidden="true">${selected ? (direction === 1 ? '▲' : '▼') : '↕'}</span></button>`;
+    header.querySelector('button').onclick = ()=>{
+      const horizontal = area.querySelector('.scroll').scrollLeft;
+      sort(column,selected ? -direction : 1);
+      area.querySelector('.scroll').scrollLeft = horizontal;
+      area.querySelectorAll('.sort-column')[column].focus({preventScroll:true});
+    };
+  });
+}
+function sortableTable(area, headers, rows, render, values, empty) {
+  const draw = (column = null, direction = 1) => {
+    const ordered = column === null ? rows : sortRows(rows,values,column,direction);
+    area.innerHTML = table(headers,ordered.map(render),empty);
+    bindSortHeaders(area,headers,column,direction,draw);
+  };
+  draw();
+}
 function paged(filters, names, render, toCsv=null, sortValues=toCsv?.[1]) {
   const area = document.getElementById('results');
   let page = 0;
   let sortColumn = null, sortDirection = 1;
-  const collator = new Intl.Collator(language, {numeric:true, sensitivity:'base'});
-  function compareValues(a, b) {
-    const emptyA = a == null || a === '', emptyB = b == null || b === '';
-    // Missing ATK, DEF or shop data stay at the end in both directions.
-    if (emptyA || emptyB) return Number(emptyA) - Number(emptyB);
-    return sortDirection * (typeof a === 'number' && typeof b === 'number' ? a-b : collator.compare(String(a),String(b)));
-  }
   const pageSizes = [50, 75, 100];
   let size = pageSizes[0];
   function renderPage() {
     let rows = filters();
-    if (sortValues && sortColumn !== null) rows = rows.map(item=>({item,value:sortValues(item)[sortColumn]}))
-      .sort((a,b)=>compareValues(a.value,b.value)).map(entry=>entry.item);
+    if (sortValues && sortColumn !== null) rows = sortRows(rows,sortValues,sortColumn,sortDirection);
     const total = Math.max(1, Math.ceil(rows.length/size));
     page = Math.min(page, total-1);
     area.innerHTML = table(names, rows.slice(page*size,(page+1)*size).map(render)) +
       `<div class="paging"><span class="meta">${t('{count} resultados',{count:number.format(rows.length)})}</span>${select('page-size','Itens por página',pageSizes.map(count=>[count,count]))}${toCsv ? `<button id="export">${t('Baixar CSV')}</button>` : ''}<button id="prev" ${page===0?'disabled':''}>${t("Anterior")}</button><span class="meta">${t('{page} de {total}',{page:page+1,total})}</span><button id="next" ${page+1===total?'disabled':''}>${t("Próxima")}</button></div>`;
-    if (sortValues) area.querySelectorAll('thead th').forEach((header,column)=>{
-      const selected = sortColumn === column;
-      const next = selected && sortDirection === 1 ? 'decrescente' : 'crescente';
-      header.setAttribute('aria-sort', selected ? (sortDirection === 1 ? 'ascending' : 'descending') : 'none');
-      header.innerHTML = `<button class="sort-column" type="button" aria-label="${escapeHtml(t('{column}: ordenar em ordem {direction}',{column:t(names[column]),direction:t(next)}))}">${escapeHtml(t(names[column]))}<span aria-hidden="true">${selected ? (sortDirection === 1 ? '▲' : '▼') : '↕'}</span></button>`;
-      header.querySelector('button').onclick = ()=>{
-        const horizontal = area.querySelector('.scroll').scrollLeft;
-        sortDirection = selected ? -sortDirection : 1;
-        sortColumn = column; page = 0; renderPage();
-        area.querySelector('.scroll').scrollLeft = horizontal;
-        area.querySelectorAll('.sort-column')[column].focus({preventScroll:true});
-      };
+    if (sortValues) bindSortHeaders(area,names,sortColumn,sortDirection,(column,direction)=>{
+      sortColumn = column;
+      sortDirection = direction;
+      page = 0;
+      renderPage();
     });
     const sizeSelect = document.getElementById('page-size');
     sizeSelect.value = String(size);
@@ -152,11 +169,21 @@ function catalog() {
     ['ID','Carta','Origem','Tipo','Moldura','ATK','DEF','Limite no deck','Password','Custo (Star Chips)'],c=>row([c.id,cardLink(c.id,false,false),c.expansion?'FMII':'Original',escapeHtml(c.type),frameColor(c.frameColor),c.attack??'-',c.defense??'-',deckLimitLabel(c.deckLimit),c.password?`<code>${escapeHtml(c.password)}</code>`:'-',c.starchips!=null?number.format(c.starchips):'-']),
     ['cartas-fmii-recomp',c=>[c.id,c.name,c.expansion?'FMII':'Original',c.type,t(c.frameColor),c.attack,c.defense,c.deckLimit,c.password,c.starchips]]);
 }
-const dropHeaders = ['Carta','Duelista','Rank','Peso','Chance por sorteio'];
-const dropRow = ([id,duelist,rank,weight], withArt = false) => row([cardLink(id,withArt),duelistLink(duelist),escapeHtml(rank),labelWeight(weight),odds(weight)]);
+const cardTypeAndOrigin = id => {
+  const card = cards.get(id);
+  return [card.type, t(card.expansion ? 'Expansão FMII' : 'Original')];
+};
+const cardStats = id => [cards.get(id)?.attack,cards.get(id)?.defense];
+const statsCells = id => cardStats(id).map(value=>value??'-');
+const cardTableHeaders = ['Carta','Tipo','Origem','ATK','DEF'];
+const cardTableCells = (id, withArt) => [cardLink(id,withArt,false), ...cardTypeAndOrigin(id).map(escapeHtml), ...statsCells(id)];
+const cardTableValues = id => [cards.get(id).name,...cardTypeAndOrigin(id),...cardStats(id)];
+const dropHeaders = [...cardTableHeaders,'Duelista','Rank','Peso','Chance por sorteio'];
+const dropRow = ([id,duelist,rank,weight], withArt = false) => row([...cardTableCells(id,withArt),duelistLink(duelist),escapeHtml(rank),labelWeight(weight),odds(weight)]);
+const dropValues = ([id,d,rank,weight]) => [...cardTableValues(id),duelists.get(d).name,rank,weight,weight/2048];
 function drops() {
   const rankOptions = data.duelists[0].drops.map(p=>[p.rank,p.rank]);
-  main.innerHTML = `<h2>${t("Drops")}</h2><p class="notice muted">${t("As cartas do FMII seguem a planilha Compilation - FM II. As cartas originais ausentes no FMII também usam os drops do disco original quando o duelista mantém o nome ou tem correspondência definida; Kaiba corresponde a Seto Kaiba e Pegasus a Maximillion Pegasus. As demais correspondências e as cartas sem drop no disco aguardam definição. Os drops estão disponíveis desde a primeira vitória. As chances são por carta sorteada, e a quantidade de cartas por vitória é configurada no Recomp.")}</p><div class="tools">${field('q','Carta','Ex. Slifer')}${select('who','Duelista',[['','Todos'],...data.duelists.map(d=>[d.id,d.name])])}${select('rank','Rank',[['','Todos'],...rankOptions])}</div><div id="results"></div>`;
+  main.innerHTML = `<h2>${t("Drops")}</h2><p class="notice muted">${t("As cartas do FMII seguem a planilha Compilation - FM II. As cartas originais ausentes no FMII também usam os drops do disco original quando o duelista mantém o nome ou tem correspondência definida; Kaiba corresponde a Seto Kaiba e Pegasus a Maximillion Pegasus. As demais correspondências e as cartas sem drop no disco aguardam definição. Os drops estão disponíveis desde a primeira vitória. As chances são por carta sorteada, e a quantidade de cartas por vitória é configurada no Recomp.")}</p><p class="notice muted">${t("Em Mods > FMII-Recomp > Settings, ative Smart Drops e reinicie. Os ajustes só se aplicam com o recurso ligado. Os padrões são 3 cópias somando baú, deck e recompensas desta vitória, tentativa no rank B/C/D do mesmo duelista e 5 StarChips por sorteio esgotado, com teto de 999.999. As chances desta página mostram os pesos antes do filtro. Desative o Smart Drops independente ao usar a opção integrada.")}</p><div class="tools">${field('q','Carta','Ex. Slifer')}${select('who','Duelista',[['','Todos'],...data.duelists.map(d=>[d.id,d.name])])}${select('rank','Rank',[['','Todos'],...rankOptions])}</div><div id="results"></div>`;
   const filtered = () => {
     const q = query('q');
     const who = document.getElementById('who').value;
@@ -168,14 +195,15 @@ function drops() {
       .sort((a,b)=>b[3]-a[3]);
   };
   paged(filtered,dropHeaders,drop=>dropRow(drop,true),
-    ['drops-fmii-recomp',([id,d,r,w])=>[cards.get(id).name,duelists.get(d).name,r,w,odds(w)]],
-    ([id,d,r,w])=>[cards.get(id).name,duelists.get(d).name,r,w,w/2048]);
+    ['drops-fmii-recomp',drop=>[...dropValues(drop).slice(0,-1),odds(drop[3])]],dropValues);
 }
-const fusionHeaders = ['Ingrediente 1','Ingrediente 2','Resultado','Origem'];
+const fusionHeaders = ['Ingrediente 1','Ingrediente 2','Resultado','ATK','DEF','Origem'];
 const hasInheritedFusions = data.fusions.some(fusion=>fusion[3]==='Herdada');
-const fusionRow = ([a,b,r,source])=>row([recipeCard(a),recipeCard(b),recipeCard(r),t(source)]);
-const ritualHeaders = ['Carta ritual','Tributo 1','Tributo 2','Tributo 3','Resultado','Origem'];
-const ritualRow = ([card,a,b,c,result,source])=>row([recipeCard(card),recipeCard(a),recipeCard(b),recipeCard(c),recipeCard(result),t(source)]);
+const ritualHeaders = ['Carta ritual','Tributo 1','Tributo 2','Tributo 3','Resultado','ATK','DEF','Origem'];
+const resultCells = id => [cardLink(id,true,false),...statsCells(id)];
+const recipeRow = entry => row([...entry.slice(0,-2).map(recipeCard),...resultCells(entry.at(-2)),t(entry.at(-1))]);
+const cardLabel = id => cards.get(id)?.name??'';
+const recipeValues = entry => [...entry.slice(0,-1).map(cardLabel),...cardStats(entry.at(-2)),t(entry.at(-1))];
 function recipes(ritual, initial='') {
   const headers=ritual?ritualHeaders:fusionHeaders;
   const list=ritual?data.rituals:data.fusions;
@@ -194,13 +222,14 @@ function recipes(ritual, initial='') {
       return [a,b,result].every(Number.isFinite)&&result<(power==='both'?Math.min(a,b):Math.max(a,b));
     });
   };
-  paged(filtered,headers,ritual?ritualRow:fusionRow,[ritual?'rituais-fmii-recomp':'fusoes-fmii-recomp',x=>[...x.slice(0,-1).map(id=>cards.get(id)?.name??''),t(x.at(-1))]]);
+  paged(filtered,headers,recipeRow,[ritual?'rituais-fmii-recomp':'fusoes-fmii-recomp',recipeValues]);
 }
 function conflicts() {
   main.innerHTML=`<p>${backLink('fusoes','Fusões')}</p><h2>${t("Pares com resultados diferentes")}</h2><div class="tools">${field('q','Carta','Ex. Catapult Turtle')}</div><div id="results"></div>`;
   paged(()=>{const q=query('q');return data.conflicts.filter(x=>x.some(id=>matchesCard(id,q)));},
-    ['Ingrediente 1','Ingrediente 2','Original','FMII na ISO','Resultado no Recomp'],x=>row(x.map(recipeCard)),
-    ['fusoes-divergentes-fmii-recomp',x=>x.map(id=>cards.get(id)?.name??'')]);
+    ['Ingrediente 1','Ingrediente 2','Original','FMII na ISO','Resultado no Recomp','ATK','DEF'],
+    entry=>row([...entry.slice(0,-1).map(recipeCard),...resultCells(entry.at(-1))]),
+    ['fusoes-divergentes-fmii-recomp',entry=>[...entry.map(cardLabel),...cardStats(entry.at(-1))]]);
 }
 function equipsPage(selected = '') {
   const options = data.equips.map(e => [cards.get(e.card).ref, cards.get(e.card).name]);
@@ -210,8 +239,29 @@ function equipsPage(selected = '') {
     const q = query('q'), wanted = document.getElementById('equip').value;
     return data.equips.filter(e => !wanted || cards.get(e.card).ref === wanted)
       .flatMap(e => e.targets.filter(id => !q || matchesCard(id,q) || matchesCard(e.card,q)).map(id => [e.card,id]));
-  }, ['Equipamento','Monstro compatível'], pair => row(pair.map(id => cardLink(id,true))),
-  ['equipamentos-fmii', pair => pair.map(id => cards.get(id).name)]);
+  }, ['Equipamento','Monstro compatível','ATK','DEF'], ([equip,id]) => {
+    const monster = cards.get(id);
+    return row([cardLink(equip,true,false),cardLink(id,true,false),monster.attack??'-',monster.defense??'-']);
+  },
+  ['equipamentos-fmii', ([equip,id]) => {
+    const monster = cards.get(id);
+    return [cards.get(equip).name,monster.name,monster.attack,monster.defense];
+  }]);
+}
+function cardPreview(card) {
+  const artwork = card.detailArt || card.art;
+  const kind = [card.type,card.attribute].filter(Boolean).join(' · ');
+  const level = card.level == null ? '' : t('Nível {level}',{level:number.format(card.level)});
+  const stats = card.attack == null ? '' : `<div class="card-preview-stats"><span>ATK <strong>${number.format(card.attack)}</strong></span><span>DEF <strong>${number.format(card.defense)}</strong></span></div>`;
+  return `<figure class="card-preview" data-color="${escapeHtml(card.frameColor)}">
+    <figcaption class="card-preview-title" aria-hidden="true">${escapeHtml(card.name)}</figcaption>
+    ${artwork ? `<img class="card-preview-art" src="${escapeHtml(artwork)}" alt="${escapeHtml(card.name)}">` : ''}
+    <div class="card-preview-body">
+      <div class="card-preview-type"><strong>${escapeHtml(kind)}</strong>${level ? `<span>${escapeHtml(level)}</span>` : ''}</div>
+      ${card.description ? `<p class="card-preview-description">${escapeHtml(card.description)}</p>` : ''}
+      ${stats}
+    </div>
+  </figure>`;
 }
 function cardPage(card) {
   if (!card) {main.innerHTML=`<p>${t('Carta desconhecida.')} <a href="#cartas">${t('Voltar ao catálogo')}</a>.</p>`;return;}
@@ -228,13 +278,18 @@ function cardPage(card) {
     : '';
   const effect = language === 'es' ? card.effectNoteEs : language === 'en' ? card.effectNoteEn : card.effectNote;
   const description = `<div class="description">
-    <p>${escapeHtml(card.description)}</p>
+    ${card.description ? `<p>${escapeHtml(card.description)}</p>` : ''}
     ${effect ? `<p><strong>${t('Efeito no duelo')}</strong> · ${escapeHtml(effect)}</p>` : ''}
   </div>`;
-  const artwork = card.detailArt || card.art;
-  const art = artwork ? `<figure class="card-art-frame" data-color="${escapeHtml(card.frameColor)}">${img(artwork,card.name)}</figure>` : '';
-  const stats=[card.type,card.attribute,card.level==null?null:t('Nível {level}',{level:card.level}),card.attack==null?null:`${card.attack} ATK / ${card.defense} DEF`].filter(Boolean);
-  main.innerHTML=`<p>${backLink('cartas','Cartas')}</p><div class="card-head">${art}<div><p class="badge">${t(card.expansion?'Expansão FMII':'Original')} · ID ${id}</p><h2>${cardName(card)}</h2><div class="tagline">${stats.map(s=>`<span>${escapeHtml(s)}</span>`).join('')}</div><p>${t("Moldura")} · ${frameColor(card.frameColor)}</p>${card.deckLimit ? `<p><strong>${t("Limite no deck")}</strong> · ${deckLimitLabel(card.deckLimit)}</p>` : ""}${spelling}${card.stars.length?`<p>${t("Estrelas guardiãs")} · ${escapeHtml(card.stars.join(' / '))}</p>`:''}${description}${card.password?`<p>${t("Senha")} · <code>${escapeHtml(card.password)}</code>${card.starchips!=null?` · ${number.format(card.starchips)} star chips`:''}</p>`:''}${card.expansion?`<small>${t("Referência")} · ${escapeHtml(card.ref)}</small>`:''}</div></div><div class="sections">${equipSection}<section><h3>Drops (${drops.length})</h3>${table(dropHeaders,drops.map(drop=>dropRow(drop)),'Nenhum duelista oferece esta carta nos dados deste guia.')}</section><section><h3>${t("Decks dos duelistas")} (${deck.length})</h3>${table(['Duelista','Peso na tabela'],deck.map(([d,w])=>row([duelistLink(d),labelWeight(w)])))}</section><section><h3>${t("Fusões")} (${fusions.length})</h3>${table(fusionHeaders,fusions.slice(0,40).map(fusionRow))}${fusions.length>40?`<a href="#fusoes/${encodeURIComponent(card.ref)}">${t("Ver todas as fusões da carta")}</a>`:''}</section><section><h3>${t("Rituais")} (${rituals.length})</h3>${table(ritualHeaders,rituals.map(ritualRow))}</section></div>`;
+  const stats = [card.type,card.attribute,
+    card.level == null ? null : t('Nível {level}',{level:number.format(card.level)}),
+    card.attack == null ? null : `${number.format(card.attack)} ATK / ${number.format(card.defense)} DEF`
+  ].filter(Boolean);
+  main.innerHTML=`<p>${backLink('cartas','Cartas')}</p><div class="card-head card-profile">${cardPreview(card)}<div><p class="badge">${t(card.expansion?'Expansão FMII':'Original')} · ID ${id}</p><h2>${cardName(card)}</h2><div class="tagline">${stats.map(stat=>`<span>${escapeHtml(stat)}</span>`).join('')}</div><p>${t("Moldura")} · ${frameColor(card.frameColor)}</p>${card.deckLimit ? `<p><strong>${t("Limite no deck")}</strong> · ${deckLimitLabel(card.deckLimit)}</p>` : ""}${spelling}${card.stars.length?`<p>${t("Estrelas guardiãs")} · ${escapeHtml(card.stars.join(' / '))}</p>`:''}${description}${card.password?`<p>${t("Senha")} · <code>${escapeHtml(card.password)}</code>${card.starchips!=null?` · ${number.format(card.starchips)} star chips`:''}</p>`:''}${card.expansion?`<small>${t("Referência")} · ${escapeHtml(card.ref)}</small>`:''}</div></div><div class="sections">${equipSection}<section><h3>Drops (${drops.length})</h3><div id="card-drops"></div></section><section><h3>${t("Decks dos duelistas")} (${deck.length})</h3>${table(['Duelista','Peso na tabela'],deck.map(([d,w])=>row([duelistLink(d),labelWeight(w)])))}</section><section><h3>${t("Fusões")} (${fusions.length})</h3><div id="card-fusions"></div>${fusions.length>40?`<a href="#fusoes/${encodeURIComponent(card.ref)}">${t("Ver todas as fusões da carta")}</a>`:''}</section><section><h3>${t("Rituais")} (${rituals.length})</h3><div id="card-rituals"></div></section></div>`;
+  sortableTable(document.getElementById('card-drops'),dropHeaders,drops,drop=>dropRow(drop),dropValues,
+    'Nenhum duelista oferece esta carta nos dados deste guia.');
+  sortableTable(document.getElementById('card-fusions'),fusionHeaders,fusions.slice(0,40),recipeRow,recipeValues);
+  sortableTable(document.getElementById('card-rituals'),ritualHeaders,rituals,recipeRow,recipeValues);
 }
 function duelistList() {
   main.innerHTML=`<h2>${t("Duelistas")}</h2><div class="tools">${field('q','Nome ou slot','Ex. Pegasus')}</div><div class="grid" id="results"></div>`;
@@ -243,21 +298,37 @@ function duelistList() {
 }
 function duelistPage(d) {
   if (!d) {main.innerHTML=`<p>${t('Duelista desconhecido.')} <a href="#duelistas">${t('Ver duelistas')}</a>.</p>`;return;}
-  main.innerHTML=`<p>${backLink('duelistas','Duelistas')}</p><div class="card-head">${portrait(d)}<div><p class="badge">Slot ${d.id}</p><h2>${escapeHtml(d.name)}</h2><p><strong>${d.hiddenSight ? '<img class="sight-icon" src="assets/ui/olho-do-milenio.webp" alt="">' : ''}${t("Visão de cartas ocultas")}</strong> · ${t(d.hiddenSight ? "Pode ler cartas viradas para baixo" : "Segue a visibilidade normal")}</p><p>${t('{count} cartas possíveis no deck',{count:number.format(d.deck.length)})}</p></div></div><div class="sections"><section><h3>${t("Deck do FMII")}</h3><p class="muted">${t("O peso é usado para montar o deck de 40 cartas. O limite de cópias afeta os sorteios seguintes.")}</p>${table(['Carta','Peso na tabela'],[...d.deck].sort((a,b)=>b[1]-a[1]).map(([id,w])=>row([cardLink(id,true),labelWeight(w)])))}</section><section><h3>${t("Drops por rank")}</h3>${d.drops.map(p=>`<details><summary>${escapeHtml(p.rank)} · ${t('{count} cartas',{count:number.format(p.cards.length)})}</summary>${p.empty?`<p class="muted">${t("Sorteio sem carta")} · ${odds(p.empty)}</p>`:''}${table(['Carta','Peso','Chance por sorteio'],[...p.cards].sort((a,b)=>b[1]-a[1]).map(([id,w])=>row([cardLink(id,true),labelWeight(w),odds(w)])))}</details>`).join('')}</section></div>`;
+  main.innerHTML=`<p>${backLink('duelistas','Duelistas')}</p><div class="card-head">${portrait(d)}<div><p class="badge">Slot ${d.id}</p><h2>${escapeHtml(d.name)}</h2><p><strong>${d.hiddenSight ? '<img class="sight-icon" src="assets/ui/olho-do-milenio.webp" alt="">' : ''}${t("Visão de cartas ocultas")}</strong> · ${t(d.hiddenSight ? "Pode ler cartas viradas para baixo" : "Segue a visibilidade normal")}</p><p>${t('{count} cartas possíveis no deck',{count:number.format(d.deck.length)})}</p></div></div><div class="sections"><section><h3>${t("Deck do FMII")}</h3><p class="muted">${t("O peso é usado para montar o deck de 40 cartas. O limite de cópias afeta os sorteios seguintes.")}</p><div id="duelist-deck"></div></section><section><h3>${t("Drops por rank")}</h3>${d.drops.map((p,i)=>`<details><summary>${escapeHtml(p.rank)} · ${t('{count} cartas',{count:number.format(p.cards.length)})}</summary>${p.empty?`<p class="muted">${t("Sorteio sem carta")} · ${odds(p.empty)}</p>`:''}<div id="duelist-drops-${i}"></div></details>`).join('')}</section></div>`;
+  const byWeight = (a,b) => b[1]-a[1];
+  sortableTable(document.getElementById('duelist-deck'),[...cardTableHeaders,'Peso na tabela'],
+    [...d.deck].sort(byWeight),([id,w])=>row([...cardTableCells(id,true),labelWeight(w)]),
+    ([id,w])=>[...cardTableValues(id),w]);
+  d.drops.forEach((pool,i)=>sortableTable(document.getElementById(`duelist-drops-${i}`),
+    [...cardTableHeaders,'Peso','Chance por sorteio'],[...pool.cards].sort(byWeight),
+    ([id,w])=>row([...cardTableCells(id,true),labelWeight(w),odds(w)]),
+    ([id,w])=>[...cardTableValues(id),w,w/2048]));
 }
 function starter() {
-  const rows = pools => pools.map((p,i)=>`<details ${i===0?'open':''}><summary>${t('Grupo {count}',{count:i+1})} · ${p.draws} ${t(p.draws===1?'carta sorteada':'cartas sorteadas')}</summary>${table(['Carta','Peso no grupo'],p.cards.map(([id,w])=>row([cardLink(id,true),labelWeight(w)])))}</details>`).join('');
+  const rows = pools => pools.map((p,i)=>`<details ${i===0?'open':''}><summary>${t('Grupo {count}',{count:i+1})} · ${p.draws} ${t(p.draws===1?'carta sorteada':'cartas sorteadas')}</summary><div data-starter-group></div></details>`).join('');
   main.innerHTML=`<h2>${t("Deck inicial")}</h2><p class="notice">${t("Uma campanha nova sorteia com chances iguais entre o deck do original e o do FMII. São 40 cartas em ambos.")}</p><div class="tools">${select('family','Tabela',[['fmii','FMII'],['original','Original']])}</div><div id="results"></div>`;
-  const redraw=()=>{document.getElementById('results').innerHTML=rows(document.getElementById('family').value==='fmii'?data.starter:data.originalStarter);};
+  const redraw=()=>{
+    const pools = document.getElementById('family').value==='fmii'?data.starter:data.originalStarter;
+    const results = document.getElementById('results');
+    results.innerHTML = rows(pools);
+    results.querySelectorAll('[data-starter-group]').forEach((area,i)=>sortableTable(area,
+      ['Carta','ATK','DEF','Peso no grupo'],pools[i].cards,
+      ([id,w])=>row([cardLink(id,true,false),...statsCells(id),labelWeight(w)]),
+      ([id,w])=>[cards.get(id).name,...cardStats(id),w]));
+  };
   document.getElementById('family').oninput=redraw;redraw();
 }
 function campaignPage() {
   const [wins,rounds,reward]=data.campaign.palace;
-  main.innerHTML=`<h2>${t("Campanha")}</h2><p class="notice">${t("O FMII-Recomp adapta a história com cenas, retratos e bustos do FMII. As cenas aprovadas do mod aparecem nos dois modos: em resolução nativa com HD desligado, ou em alta resolução com HD ligado. Para ativar as artes HD, marque Texturas HD nas configurações do FMII-Recomp e reinicie o jogo.")}</p><details><summary>${t("Desafio do Palácio e requisitos")}</summary><p>${t('O desafio acontece na campanha. A entrada exige {wins} vitórias contra {duelist}. São {rounds} duelos e a recompensa de conclusão é de {reward} star chips.',{wins:number.format(wins),duelist:duelistLink(38),rounds:number.format(rounds),reward:number.format(reward)})}</p></details><details><summary>${t("Duelos e saídas do roteiro")}</summary><p class="notice muted">${t("Índice na ordem dos arquivos de diálogo. A ordem de jogo depende das escolhas da campanha. Os valores das saídas são índices de cena em hexadecimal.")}</p>${table(['Diálogo','Duelista do roteiro','Vitória','Derrota'],data.campaign.duels.map(([d,id,w,l])=>row([d,duelists.has(id)?duelistLink(id):`Slot ${id} · ${t("definido pelo roteiro")}`,w,l])))}</details>`;
+  main.innerHTML=`<h2>${t("Campanha")}</h2><p class="notice">${t("O FMII-Recomp adapta a história com cenas, retratos e bustos do FMII. As cenas aprovadas do mod aparecem nos dois modos: em resolução nativa com HD desligado, ou em alta resolução com HD ligado. Para ativar as artes HD, marque Texturas HD nas configurações do FMII-Recomp e reinicie o jogo.")}</p><details><summary>${t("Desafio do Palácio e requisitos")}</summary><p>${t('O desafio acontece na campanha. A entrada exige {wins} vitórias contra {duelist}. São {rounds} duelos e a recompensa de conclusão é de {reward} star chips.',{wins:number.format(wins),duelist:duelistLink(38),rounds:number.format(rounds),reward:number.format(reward)})}</p><p>${t("A cada rodada, o jogo sorteia um dos 39 duelistas e um terreno. O sorteio tem pesos diferentes, e um duelista pode se repetir. Cada vitória dá os drops e os Star Chips normais do rank. Uma derrota encerra a tentativa sem o bônus de conclusão.")}</p></details><details><summary>${t("Duelos e saídas do roteiro")}</summary><p>${t("Depois de vencer {zorc} e passar pelos créditos, você pode aceitar ou recusar o duelo contra {atem}.",{zorc:duelistLink(38),atem:duelistLink(39)})}</p><p class="notice muted">${t("Índice na ordem dos arquivos de diálogo. A ordem de jogo depende das escolhas da campanha. Os valores das saídas são índices de cena em hexadecimal.")}</p>${table(['Diálogo','Duelista do roteiro','Vitória','Derrota'],data.campaign.duels.map(([d,id,w,l])=>row([d,duelists.has(id)?duelistLink(id):`Slot ${id} · ${t("definido pelo roteiro")}`,w,l])))}</details>`;
 }
 function about() {
   const developmentNotice = data.development ? `<p class="notice">${t('A versão {version} está em desenvolvimento. Para testar a cópia atual, copie o conteúdo de <code>mod/</code> para a pasta <code>mods/FMII-Recomp</code> do jogo.',{version:escapeHtml(data.version.split('-')[0])})}</p>` : '';
-  main.innerHTML=`<h2>${t("Instalação")}</h2>${developmentNotice}<p>${t("Use o Recomp 0.3.1-preview.2 no Windows ou o APK Android arm64 e a imagem BIN do disco americano SLUS-01411. O pacote inclui código para PC e Android; a execução no Android ainda aguarda validação em aparelho.")}</p><ol><li>${t("Feche o jogo.")}</li><li>${t("Copie a pasta <code>FMII-Recomp</code> do pacote publicado para a pasta de mods do Recomp.")}</li><li>${t("Abra o jogo e confira <strong>Game &gt; Mods</strong>.")}</li></ol><p>${t("As opções de IA e limites ficam na aba Settings do FMII-Recomp.")}</p><p>${t("Use o save normal para continuar de uma compilação anterior.")}</p><p>${t("No Android, use Import mod no painel Mods e selecione o ZIP da versão que você quer instalar. Ative FMII-Recomp e reinicie. Em Mods &gt; FMII-Recomp &gt; Settings, Texturas HD vem ativado em instalações novas. Reinicie o jogo após alterar a opção. As cartas e regras do mod permanecem disponíveis nos dois modos.")}</p><ul>${data.publishedVersion?`<li><a href="docs/LEIA-ME-${encodeURIComponent(data.publishedVersion)}.md">${t('Instruções da versão {version}',{version:escapeHtml(data.publishedVersion)})}</a></li>`:''}<li><a href="#changelog">${t("Changelog")}</a></li><li><a href="docs/ESTADO-ATUAL.md">${t("Estado do desenvolvimento")}</a></li></ul><p class="notice muted">${t("Os IDs numéricos da expansão correspondem ao FMII-Recomp sem outros mods de cartas. As referências nas fichas continuam identificando as cartas quando esses IDs mudam. As ilustrações vêm do disco original e do pacote do mod.")}</p>`;
+  main.innerHTML=`<h2>${t("Instalação")}</h2>${developmentNotice}<p>${t("Use o Recomp 0.3.1-preview.2 no Windows ou o APK Android arm64 e a imagem BIN do disco americano SLUS-01411. O pacote inclui código para PC e Android; a execução no Android ainda aguarda validação em aparelho.")}</p><ol><li>${t("Feche o jogo.")}</li><li>${t("Copie a pasta <code>FMII-Recomp</code> do pacote publicado para a pasta de mods do Recomp.")}</li><li>${t("Abra o jogo e confira <strong>Game &gt; Mods</strong>.")}</li></ol><p>${t("As opções de IA e limites ficam na aba Settings do FMII-Recomp.")}</p><p>${t("Em Mods > FMII-Recomp > Settings, ative Arrows-Hand e reinicie. Ajuste separadamente o tamanho da luva nas cartas e no campo. Desative o Arrows-Hand independente ao usar a opção integrada.")}</p><p>${t("Use o save normal para continuar de uma compilação anterior.")}</p><p>${t("No Android, use Import mod no painel Mods e selecione o ZIP da versão que você quer instalar. Ative FMII-Recomp e reinicie. Em Mods &gt; FMII-Recomp &gt; Settings, Texturas HD vem ativado em instalações novas. Reinicie o jogo após alterar a opção. As cartas e regras do mod permanecem disponíveis nos dois modos.")}</p><ul>${data.publishedVersion?`<li><a href="docs/LEIA-ME-${encodeURIComponent(data.publishedVersion)}.md">${t('Instruções da versão {version}',{version:escapeHtml(data.publishedVersion)})}</a></li>`:''}<li><a href="#changelog">${t("Changelog")}</a></li></ul><p class="notice muted">${t("Os IDs numéricos da expansão correspondem ao FMII-Recomp sem outros mods de cartas. As referências nas fichas continuam identificando as cartas quando esses IDs mudam. As ilustrações vêm do disco original e do pacote do mod.")}</p>`;
 }
 function changelogPage() {
   const changelog = language === 'es' ? data.changelogEs : language === 'en' ? data.changelogEn : data.changelog;
