@@ -208,15 +208,16 @@ function recipes(ritual, initial='') {
   const headers=ritual?ritualHeaders:fusionHeaders;
   const list=ritual?data.rituals:data.fusions;
   const origins = [['','Todas'],['Original','Original'],['FMII','FMII']];
+  if (!ritual) origins.push(['Mista','Mista']);
   if (!ritual && hasInheritedFusions) origins.push(['Herdada','Herdada pelo Recomp']);
-  main.innerHTML=`<h2>${t(ritual?'Rituais':'Fusões')}</h2>${ritual?'':`<p class="notice muted">${t('A receita original prevalece nos pares com resultados diferentes.')} <a href="#divergencias">${t('Conferir os {count} pares',{count:number.format(data.conflicts.length)})}</a>.${hasInheritedFusions?' '+t('Fusões herdadas usam a carta-base da expansão quando o Recomp procura uma receita.'):''}</p>`}<div class="tools">${field('q','Carta','Busque um ingrediente ou resultado')}${select('role','Buscar em',[['','Tudo'],['input','Ingredientes'],['result','Resultado']])}${select('origin','Origem',origins)}${ritual?'':select('power','ATK do resultado',[['','Qualquer'],['one','Menor que o de um ingrediente'],['both','Menor que o dos dois ingredientes']])}</div><div id="results"></div>`;
+  main.innerHTML=`<h2>${t(ritual?'Rituais':'Fusões')}</h2>${ritual?'':`<p class="notice muted">${t('A receita da ISO do FM2 prevalece nos pares com resultados diferentes.')} <a href="#divergencias">${t('Conferir os {count} pares',{count:number.format(data.conflicts.length)})}</a>.${hasInheritedFusions?' '+t('Fusões herdadas usam a carta-base da expansão quando o Recomp procura uma receita.'):''}</p>`}<div class="tools">${field('q','Carta','Busque um ingrediente ou resultado')}${select('role','Buscar em',[['','Tudo'],['input','Ingredientes'],['result','Resultado']])}${select('origin','Origem',origins)}${ritual?'':select('power','ATK do resultado',[['','Qualquer'],['one','Menor que o de um ingrediente'],['both','Menor que o dos dois ingredientes']])}</div><div id="results"></div>`;
   document.getElementById('q').value=initial;
   const filtered=()=>{
     const q=query('q'),r=document.getElementById('role').value,o=document.getElementById('origin').value;
     const power=document.getElementById('power')?.value;
     return list.filter(x=>{
       const source=x.at(-1),ids=x.slice(0,-1),values=r==='result'?ids.slice(-1):r==='input'?ids.slice(0,-1):ids;
-      if ((o && o!==source)||!values.some(id=>matchesCard(id,q))) return false;
+      if ((o && o!==source)||(q && !values.some(id=>matchesCard(id,q)))) return false;
       if (!power) return true;
       const [a,b,result]=ids.map(id=>cards.get(id)?.attack);
       return [a,b,result].every(Number.isFinite)&&result<(power==='both'?Math.min(a,b):Math.max(a,b));
@@ -309,18 +310,16 @@ function duelistPage(d) {
     ([id,w])=>[...cardTableValues(id),w,w/2048]));
 }
 function starter() {
-  const rows = pools => pools.map((p,i)=>`<details ${i===0?'open':''}><summary>${t('Grupo {count}',{count:i+1})} · ${p.draws} ${t(p.draws===1?'carta sorteada':'cartas sorteadas')}</summary><div data-starter-group></div></details>`).join('');
-  main.innerHTML=`<h2>${t("Deck inicial")}</h2><p class="notice">${t("Uma campanha nova sorteia com chances iguais entre o deck do original e o do FMII. São 40 cartas em ambos.")}</p><div class="tools">${select('family','Tabela',[['fmii','FMII'],['original','Original']])}</div><div id="results"></div>`;
-  const redraw=()=>{
-    const pools = document.getElementById('family').value==='fmii'?data.starter:data.originalStarter;
-    const results = document.getElementById('results');
-    results.innerHTML = rows(pools);
-    results.querySelectorAll('[data-starter-group]').forEach((area,i)=>sortableTable(area,
-      ['Carta','ATK','DEF','Peso no grupo'],pools[i].cards,
-      ([id,w])=>row([cardLink(id,true,false),...statsCells(id),labelWeight(w)]),
-      ([id,w])=>[cards.get(id).name,...cardStats(id),w]));
-  };
-  document.getElementById('family').oninput=redraw;redraw();
+  const pools = data.starter;
+  const rows = pools.map((p,i)=>`<details ${i===0?'open':''}><summary>${t('Grupo {count}',{count:i+1})} · ${p.draws} ${t(p.draws===1?'carta sorteada':'cartas sorteadas')}</summary><div data-starter-group></div></details>`).join('');
+  main.innerHTML=`<h2>${t("Deck inicial")}</h2><p class="notice">${t("O deck inicial tem 40 cartas sorteadas em sete grupos. Cada grupo combina a lista do jogo original com a do FMII, com o mesmo peso total para cada origem. Quando uma carta aparece nas duas listas, os pesos dela se somam.")}</p>${rows}`;
+  main.querySelectorAll('[data-starter-group]').forEach((area,i)=>{
+    const {cards: entries} = pools[i];
+    const total = entries.reduce((sum, [,weight])=>sum + weight, 0);
+    sortableTable(area, ['Carta','ATK','DEF','Peso no grupo','Chance por sorteio'], [...entries].sort((a,b)=>b[1]-a[1]),
+      ([id,w])=>row([cardLink(id,true,false),...statsCells(id),number.format(w)+' / '+number.format(total),percent.format(w/total)]),
+      ([id,w])=>[cards.get(id).name,...cardStats(id),w,w/total]);
+  });
 }
 function campaignPage() {
   const [wins,rounds,reward]=data.campaign.palace;
@@ -328,7 +327,7 @@ function campaignPage() {
 }
 function about() {
   const developmentNotice = data.development ? `<p class="notice">${t('A versão {version} está em desenvolvimento. Para testar a cópia atual, copie o conteúdo de <code>mod/</code> para a pasta <code>mods/FMII-Recomp</code> do jogo.',{version:escapeHtml(data.version.split('-')[0])})}</p>` : '';
-  main.innerHTML=`<h2>${t("Instalação")}</h2>${developmentNotice}<p>${t("Use o Recomp 0.3.1-preview.2 no Windows ou o APK Android arm64 e a imagem BIN do disco americano SLUS-01411. O pacote inclui código para PC e Android; a execução no Android ainda aguarda validação em aparelho.")}</p><ol><li>${t("Feche o jogo.")}</li><li>${t("Copie a pasta <code>FMII-Recomp</code> do pacote publicado para a pasta de mods do Recomp.")}</li><li>${t("Abra o jogo e confira <strong>Game &gt; Mods</strong>.")}</li></ol><p>${t("As opções de IA e limites ficam na aba Settings do FMII-Recomp.")}</p><p>${t("Em Mods > FMII-Recomp > Settings, ative Arrows-Hand e reinicie. Ajuste separadamente o tamanho da luva nas cartas e no campo. Desative o Arrows-Hand independente ao usar a opção integrada.")}</p><p>${t("Use o save normal para continuar de uma compilação anterior.")}</p><p>${t("No Android, use Import mod no painel Mods e selecione o ZIP da versão que você quer instalar. Ative FMII-Recomp e reinicie. Em Mods &gt; FMII-Recomp &gt; Settings, Texturas HD vem ativado em instalações novas. Reinicie o jogo após alterar a opção. As cartas e regras do mod permanecem disponíveis nos dois modos.")}</p><ul>${data.publishedVersion?`<li><a href="docs/LEIA-ME-${encodeURIComponent(data.publishedVersion)}.md">${t('Instruções da versão {version}',{version:escapeHtml(data.publishedVersion)})}</a></li>`:''}<li><a href="#changelog">${t("Changelog")}</a></li></ul><p class="notice muted">${t("Os IDs numéricos da expansão correspondem ao FMII-Recomp sem outros mods de cartas. As referências nas fichas continuam identificando as cartas quando esses IDs mudam. As ilustrações vêm do disco original e do pacote do mod.")}</p>`;
+  main.innerHTML=`<h2>${t("Instalação")}</h2>${developmentNotice}<p>${t("Use o Recomp 0.3.1-preview.3 no Windows ou o APK Android arm64 e a imagem BIN do disco americano SLUS-01411. O pacote inclui código para PC e Android; a execução no Android ainda aguarda validação em aparelho.")}</p><ol><li>${t("Feche o jogo.")}</li><li>${t("Copie a pasta <code>FMII-Recomp</code> do pacote publicado para a pasta de mods do Recomp.")}</li><li>${t("Abra o jogo e confira <strong>Game &gt; Mods</strong>.")}</li></ol><p>${t("As opções de IA e limites ficam na aba Settings do FMII-Recomp.")}</p><p>${t("Em Mods > FMII-Recomp > Settings, ative Arrows-Hand e reinicie. Ajuste separadamente o tamanho da luva nas cartas e no campo. Desative o Arrows-Hand independente ao usar a opção integrada.")}</p><p>${t("Use o save normal para continuar de uma compilação anterior.")}</p><p>${t("No Android, use Import mod no painel Mods e selecione o ZIP da versão que você quer instalar. Ative FMII-Recomp e reinicie. Em Mods &gt; FMII-Recomp &gt; Settings, Texturas HD vem ativado em instalações novas. Reinicie o jogo após alterar a opção. As cartas e regras do mod permanecem disponíveis nos dois modos.")}</p><ul>${data.publishedVersion?`<li><a href="docs/LEIA-ME-${encodeURIComponent(data.publishedVersion)}.md">${t('Instruções da versão {version}',{version:escapeHtml(data.publishedVersion)})}</a></li>`:''}<li><a href="#changelog">${t("Changelog")}</a></li></ul><p class="notice muted">${t("Os IDs numéricos da expansão correspondem ao FMII-Recomp sem outros mods de cartas. As referências nas fichas continuam identificando as cartas quando esses IDs mudam. As ilustrações vêm do disco original e do pacote do mod.")}</p>`;
 }
 function changelogPage() {
   const changelog = language === 'es' ? data.changelogEs : language === 'en' ? data.changelogEn : data.changelog;

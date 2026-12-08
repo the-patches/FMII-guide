@@ -1,5 +1,12 @@
 # Historial de cambios
 
+## 0.6.0 - 7 de diciembre de 2026
+
+- Se añadieron 38.052 fusiones mixtas con resultado definido en la lista revisada. Los 158 pares que daban resultados distintos en el juego original y en la ISO de FM2 ahora usan el resultado de FM2.
+- Las 30 cartas de Equipo de la expansión que usaban a Mushroom Man ahora usan a Magician of Black Chaos como carta base.
+- El asistente de fusiones sigue mostrando sugerencias y el resultado de las cartas seleccionadas cuando una rareza de la expansión del Coleccionista bloquea la vista previa de Recomp. Actívalo en View > Fusion Helper.
+- El mazo inicial de 40 cartas combina las listas del juego original y de FMII en cada uno de sus siete grupos, con el mismo peso total por origen. Raigeki puede salir en el grupo 5.
+
 ## 0.5.0 - 4 de diciembre de 2026
 
 - Las descripciones de Heart of Clear Water y Obelisk the Tormentor caben en las ocho líneas de la carta. El panel de mods muestra correctamente los acentos de la descripción de FMII-Recomp.

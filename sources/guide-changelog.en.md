@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.0 - December 7, 2026
+
+- Added 38,052 mixed fusions with a defined result in the review list. The 158 pairs with different results in the original game and the FM2 disc now use the FM2 result.
+- The 30 expansion Equip Cards that used Mushroom Man now use Magician of Black Chaos as their base card.
+- The Fusion Helper still shows suggestions and the result of the selected cards when a Collector rarity from the expansion blocks the Recomp preview. Enable it under View > Fusion Helper.
+- The 40-card starter deck combines the original game and FMII lists in each of its seven groups, with equal total weight per source. Raigeki can be drawn from group 5.
+
 ## 0.5.0 - December 4, 2026
 
 - The descriptions of Heart of Clear Water and Obelisk the Tormentor fit in the card view’s eight lines. The FMII-Recomp description in the Mods panel displays accents correctly.

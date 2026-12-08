@@ -5,7 +5,6 @@ import json
 import hashlib
 import re
 import shutil
-import struct
 import sys
 from html import escape
 from pathlib import Path
@@ -17,8 +16,8 @@ from card_spellings import corrected_spelling
 ROOT = Path(__file__).resolve().parent.parent
 MOD = ROOT / 'mod'
 GUIDE = ROOT / 'guia'
-WORK = ROOT.parent / 'FMII-importacao'
-EDITOR = WORK / 'Yu-Gi-Oh-Forbidden-Memories-Recompiled-0.3.1-preview.2/tools/pc'
+WORK = ROOT / 'desenvolvimento'
+EDITOR = WORK / 'ferramentas/Yu-Gi-Oh-Forbidden-Memories-Recompiled-0.3.1-preview.2/tools/pc'
 DISC = ROOT.drive + '/JOGOS ISOS/Yu-Gi-Oh! - Forbidden Memories.bin'
 ORIGINAL_HD = Path(ROOT.drive + '/JOGOS RECOMPS/YU-GI-OH FORBIDDEN MEMORIES'
                    '/yfm-redecomp-v0.3.1-preview.2/mods/assets-hd/textures')
@@ -154,10 +153,9 @@ def publish_assets(cards, duelists, published_version, check, original_hd):
     put(ROOT / 'scripts/guide.css', 'assets/guide.css')
     put(ROOT / 'scripts/guide.js', 'assets/guide.js')
     put(ROOT / 'scripts/guide-language.js', 'assets/guide-language.js')
-    put(ROOT / 'artes/campaign-opening-logo-HD.png', 'assets/ui/logo.png')
-    put(ROOT / 'artes/olho-do-milenio.webp', 'assets/ui/olho-do-milenio.webp')
+    put(ROOT / 'arte-hd/cenas/campaign-opening-logo-HD.png', 'assets/ui/logo.png')
+    put(ROOT / 'arte-hd/cenas/olho-do-milenio.webp', 'assets/ui/olho-do-milenio.webp')
     put(MOD / 'textures/scenes/campaign-opening/wall.png', 'assets/ui/wall.png')
-    put(ROOT / 'ESTADO-ATUAL.md', 'docs/ESTADO-ATUAL.md')
     put(ROOT / 'scripts/guide-README.md', 'README.md')
     if published_version:
         put(ROOT / f'releases/{published_version}/LEIA-ME.md', f'docs/LEIA-ME-{published_version}.md')
@@ -303,12 +301,15 @@ def tables(m, base, refs):
     fusions = {tuple(sorted(pair)): [*sorted(pair), result, 'Original'] for pair, result in base.fusions.items()}
     overrides = {}
     for order, rule in enumerate(m['fusions']):
-        if 'remove' in rule or rule.get('result') is None:
+        if 'remove' in rule:
             raise ValueError('Update the guide merger before handling fusion removal rules')
         pair = tuple(sorted(map(resolve, rule['with'])))
-        result = resolve(rule['result'])
+        result = resolve(rule['result']) if rule['result'] is not None else 0
         overrides[pair] = (order, result)
-        fusions[pair] = [*pair, result, 'FMII']
+        if result:
+            fusions[pair] = [*pair, result, 'Mista' if rule.get('origin') == 'Mista' else 'FMII']
+        else:
+            fusions.pop(pair, None)
     add_inherited_fusions(m, base, refs, fusions, overrides)
 
     mapping = {row['slot_fmii']: resolve(row['reference'])
@@ -326,7 +327,7 @@ def tables(m, base, refs):
     start = [{'draws': pool['draws'], 'cards': [[resolve(ref), weight] for ref, weight in pool['cards'].items()]}
              for pool in m['starter_pools']]
     if sum(p['draws'] for p in start) != 40:
-        raise ValueError('The FMII starter must deal forty cards')
+        raise ValueError('The mixed starter must deal forty cards')
     return list(fusions.values()), [row for rules in ritual_rules.values() for row in rules], start
 
 
@@ -367,16 +368,6 @@ def add_inherited_fusions(m, retail, refs, fusions, overrides):
                     result = 0
             if result:
                 fusions[a, b] = [a, b, result, 'Herdada']
-
-
-def retail_starter(archive, offset):
-    pools = []
-    for row in range(7):
-        draws, *weights = struct.unpack_from('<723H', archive, offset + row * 0x5B8)
-        if sum(weights[:720]) != TOTAL or any(weights[720:]):
-            raise ValueError(f'Unexpected original starter weights in row {row + 1}')
-        pools.append({'draws': draws, 'cards': [[i, weight] for i, weight in enumerate(weights[:720], 1) if weight]})
-    return pools
 
 
 def conflicting_fusions(disc, definitions, base, refs, fusions):
@@ -436,8 +427,7 @@ def campaign():
             routes.append([dialog, int(duel, 16), victory, defeat])
     source = (ROOT / 'source/bust-cache.c').read_text(encoding='utf-8')
     field = lambda key: int(re.search(r'\b' + key + r' = (\d+)', source)[1])
-    unlock = int(re.search(r'\.result\.wins < (\d+)', source)[1])
-    return {'duels': routes, 'palace': [unlock, field('PALACE_ROUNDS'), field('PALACE_REWARD')]}
+    return {'duels': routes, 'palace': [field('PALACE_REQUIRED_WINS'), field('PALACE_ROUNDS'), field('PALACE_REWARD')]}
 
 
 def main():
@@ -482,7 +472,6 @@ def main():
                 changelog=changelog_html(ROOT / 'CHANGELOG.md'),
                 changelogEn=changelog_html(ROOT / 'scripts/guide-changelog.en.md'),
                 changelogEs=changelog_html(ROOT / 'scripts/guide-changelog.es.md'),
-                originalStarter=retail_starter(retail.wa, gamedata.STARTER_BASE),
                 conflicts=conflicting_fusions(disc, gamedata, base, refs, fusions),
                 duelists=opponents(base, refs), campaign=campaign())
     publish_assets(cards, data['duelists'], published_version, args.check, args.original_hd)
