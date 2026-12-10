@@ -469,6 +469,7 @@ def main():
     published_version = max(published, key=lambda version: tuple(map(int, version.split('.'))), default=None)
     data = dict(version=m['version'], cards=cards, equips=equip_compatibility, fusions=fusions, rituals=rituals, starter=starter,
                 development='-' in m['version'], publishedVersion=published_version,
+                settingLabels=[setting['label'] for setting in m['settings']],
                 changelog=changelog_html(ROOT / 'CHANGELOG.md'),
                 changelogEn=changelog_html(ROOT / 'scripts/guide-changelog.en.md'),
                 changelogEs=changelog_html(ROOT / 'scripts/guide-changelog.es.md'),

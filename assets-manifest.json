@@ -9336,12 +9336,12 @@
     "bytes": 8160
   },
   "assets/guide.js": {
-    "sha256": "229c50828f79ebceba03eeacd29a782670760c8818b9dd3aae3e1c63511a033a",
-    "bytes": 36022
+    "sha256": "8b7b0a793895638c609bf3b61a2fd02b9b299fecefc1fdf269cb5cbb82a921dc",
+    "bytes": 36260
   },
   "assets/guide-language.js": {
-    "sha256": "a47df45fd920259a1335bb22ba5d12a5986639f96e680766d7658481fec1cde1",
-    "bytes": 28811
+    "sha256": "f2a9dc55688f9caede2949da88f6c6c97a81919f84e280ae28f879df50629e82",
+    "bytes": 29563
   },
   "assets/ui/logo.png": {
     "sha256": "e261111c6ea7f88397cc3154a88322aac90ca8e7bbc082da9ac0e791807ff5ef",
