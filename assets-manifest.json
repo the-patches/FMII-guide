@@ -9336,12 +9336,12 @@
     "bytes": 8160
   },
   "assets/guide.js": {
-    "sha256": "8b7b0a793895638c609bf3b61a2fd02b9b299fecefc1fdf269cb5cbb82a921dc",
-    "bytes": 36260
+    "sha256": "02365078429523cc1b3e1760a58514f30a4bf23af4f13e850f7bd7027b03e645",
+    "bytes": 36176
   },
   "assets/guide-language.js": {
-    "sha256": "f2a9dc55688f9caede2949da88f6c6c97a81919f84e280ae28f879df50629e82",
-    "bytes": 29563
+    "sha256": "7ff809dde7ba1f977e37225ecda8bbdf2e928ea6e269961755f7431fa95e7f77",
+    "bytes": 29203
   },
   "assets/ui/logo.png": {
     "sha256": "e261111c6ea7f88397cc3154a88322aac90ca8e7bbc082da9ac0e791807ff5ef",
@@ -9360,7 +9360,7 @@
     "bytes": 2578
   },
   "docs/LEIA-ME-0.7.0.md": {
-    "sha256": "6f25b9483cf04e40ac7700acad2157c618b17fd714104c76f4a834a5ce5c0d36",
-    "bytes": 3093
+    "sha256": "ed190bffb4633dff21caf91683c6167f4b4429ad8b1f4e82de52877fb1cc1652",
+    "bytes": 3370
   }
 }

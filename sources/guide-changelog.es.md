@@ -2,10 +2,11 @@
 
 ## 0.7.0 - 10 de diciembre de 2026
 
-- Obelisk, Ra y Slifer usan por defecto los marcos azul, amarillo y rojo del anime, incluidas las variantes R, SR y UR del complemento actualizado del Coleccionista. Desactiva Molduras dos deuses do anime en Mods > FMII-Recomp > Settings y reinicia para volver a los marcos TCG. La carta ampliada conserva el título y las etiquetas ATK y DFD habituales. Marcos adaptados de TCG Frame Colors de ZET.
+- Obelisk, Ra y Slifer usan por defecto los marcos azul, amarillo y rojo del anime, incluidas las variantes R, SR y UR del complemento actualizado del Coleccionista. Desactiva Anime God Card Frames en Mods > FMII-Recomp > Settings y reinicia para volver a los marcos TCG. La carta ampliada conserva el título y las etiquetas ATK y DFD habituales. Marcos adaptados de TCG Frame Colors de ZET.
 - Exodia vuelve a ganar cuando las cinco piezas distintas están en la mano. Las variantes R, SR y UR del Coleccionista también cuentan. Las variantes de una misma pieza cuentan una sola vez.
 - Se remasterizaron las ilustraciones y miniaturas en HD de Horakhty y VWXYZ-Force.
-- Las 15 opciones de FMII-Recomp tienen descripciones en inglés que explican cuándo se aplican, el límite de copias de Smart Drops, la alternativa de recompensas B/C/D y la conversión a StarChips.
+- Se eliminaron las 126 fusiones que usaban a Horakhty como ingrediente. Su ritual y su efecto de victoria inmediata siguen disponibles.
+- Las 15 opciones de FMII-Recomp tienen nombres y descripciones en inglés. Las descripciones explican cuándo se aplica cada opción, el límite de copias de Smart Drops, la alternativa de recompensas B/C/D y la conversión a StarChips.
 
 ## 0.6.0 - 7 de diciembre de 2026
 

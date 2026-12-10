@@ -2,10 +2,11 @@
 
 ## 0.7.0 - December 10, 2026
 
-- Obelisk, Ra, and Slifer use blue, yellow, and red anime frames by default, including the R, SR, and UR variants in the updated Collector add-on. To restore the orange TCG frames, open Mods > FMII-Recomp > Settings, turn off the anime frame option, and restart the game. The enlarged card keeps the standard title and ATK and DFD labels. Frames adapted from TCG Frame Colors by ZET.
+- Obelisk, Ra, and Slifer use blue, yellow, and red anime frames by default, including the R, SR, and UR variants in the updated Collector add-on. To restore the orange TCG frames, open Mods > FMII-Recomp > Settings, turn off Anime God Card Frames, and restart the game. The enlarged card keeps the standard title and ATK and DFD labels. Frames adapted from TCG Frame Colors by ZET.
 - Exodia wins again when all five distinct pieces are in hand. Collector's R, SR, and UR variants also count. Different variants of the same piece count once.
 - Remastered the HD artwork and thumbnails for Horakhty and VWXYZ-Force.
-- All 15 FMII-Recomp options have English descriptions that explain when they apply, the Smart Drops copy limit, the B/C/D reward fallback, and conversion to StarChips.
+- Removed the 126 fusion recipes that used Horakhty as an ingredient. Its ritual and instant-win effect still apply.
+- All 15 FMII-Recomp options have English names and descriptions. The descriptions explain when each option applies, the Smart Drops copy limit, the B/C/D reward fallback, and conversion to StarChips.
 
 ## 0.6.0 - December 7, 2026
 

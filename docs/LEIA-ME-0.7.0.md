@@ -8,10 +8,11 @@ Mod de Stevan para **Yu-Gi-Oh! Forbidden Memories Recompiled**. Testado no Windo
 
 ### Novidades
 
-- **Obelisk, Ra e Slifer** usam por padrão as molduras azul, amarela e vermelha do anime. Na carta ampliada, o título e os rótulos ATK e DFD mantêm o visual original. Desative **Molduras dos deuses do anime** em **Mods → FMII-Recomp → Settings** e reinicie para voltar às molduras laranja do TCG. Molduras adaptadas do **TCG Frame Colors**, de ZET.
+- **Obelisk, Ra e Slifer** usam por padrão as molduras azul, amarela e vermelha do anime. Na carta ampliada, o título e os rótulos ATK e DFD mantêm o visual original. Desative **Anime God Card Frames** em **Mods → FMII-Recomp → Settings** e reinicie para voltar às molduras laranja do TCG. Molduras adaptadas do **TCG Frame Colors**, de ZET.
 - **Exodia** volta a vencer quando as cinco peças distintas estão na mão. As variantes **R, SR e UR** do Colecionista contam, e duas versões da mesma peça contam uma só vez.
 - **Horakhty e VWXYZ-Force** receberam arte e miniatura HD remasterizadas.
-- As **15 descrições de Settings** estão em inglês, com instruções mais claras sobre o Smart Drops e as demais opções.
+- Removidas as **126 fusões** que usavam Horakhty como ingrediente. Seu ritual e o efeito de vitória imediata continuam disponíveis.
+- Os **nomes e as descrições das 15 opções** de Settings estão em inglês, com instruções mais claras sobre o Smart Drops e as demais opções.
 
 ### Instalação
 
@@ -27,10 +28,11 @@ Stevan's mod for **Yu-Gi-Oh! Forbidden Memories Recompiled**. Tested on Windows 
 
 ### What's new
 
-- **Obelisk, Ra, and Slifer** use blue, yellow, and red anime frames by default. Enlarged cards keep the standard title and ATK and DFD labels. Turn off **Molduras dos deuses do anime** under **Mods → FMII-Recomp → Settings** and restart for the orange TCG frames. Frames adapted from **TCG Frame Colors** by ZET.
+- **Obelisk, Ra, and Slifer** use blue, yellow, and red anime frames by default. Enlarged cards keep the standard title and ATK and DFD labels. Turn off **Anime God Card Frames** under **Mods → FMII-Recomp → Settings** and restart for the orange TCG frames. Frames adapted from **TCG Frame Colors** by ZET.
 - **Exodia** wins again when all five distinct pieces are in hand. **R, SR, and UR** Collector variants count. Two variants of the same piece count once.
 - **Horakhty and VWXYZ-Force** have remastered HD artwork and thumbnails.
-- All **15 Settings descriptions** are in English, with clearer instructions for Smart Drops and the other options.
+- Removed all **126 fusion recipes** that used Horakhty as an ingredient. Its ritual and instant-win effect still apply.
+- All **15 Settings names and descriptions** are in English, with clearer instructions for Smart Drops and the other options.
 
 ### Installation
 
