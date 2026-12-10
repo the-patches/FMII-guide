@@ -2,7 +2,7 @@
 
 ## 0.7.0 - December 10, 2026
 
-- Obelisk, Ra, and Slifer use blue, yellow, and red anime frames by default, including the R, SR, and UR variants in the updated Collector add-on. Disable Molduras dos deuses do anime in Mods > FMII-Recomp > Settings and restart to restore the TCG frames. The enlarged card keeps the standard title and ATK and DFD labels. Frames adapted from TCG Frame Colors by ZET.
+- Obelisk, Ra, and Slifer use blue, yellow, and red anime frames by default, including the R, SR, and UR variants in the updated Collector add-on. To restore the orange TCG frames, open Mods > FMII-Recomp > Settings, turn off the anime frame option, and restart the game. The enlarged card keeps the standard title and ATK and DFD labels. Frames adapted from TCG Frame Colors by ZET.
 - Exodia wins again when all five distinct pieces are in hand. Collector's R, SR, and UR variants also count. Different variants of the same piece count once.
 - Remastered the HD artwork and thumbnails for Horakhty and VWXYZ-Force.
 - All 15 FMII-Recomp options have English descriptions that explain when they apply, the Smart Drops copy limit, the B/C/D reward fallback, and conversion to StarChips.
