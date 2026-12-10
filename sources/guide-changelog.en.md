@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7.0 - December 10, 2026
+
+- Obelisk, Ra, and Slifer use blue, yellow, and red anime frames by default, including the R, SR, and UR variants in the updated Collector add-on. Disable Molduras dos deuses do anime in Mods > FMII-Recomp > Settings and restart to restore the TCG frames. The enlarged card keeps the standard title and ATK and DFD labels. Frames adapted from TCG Frame Colors by ZET.
+- Exodia wins again when all five distinct pieces are in hand. Collector's R, SR, and UR variants also count. Different variants of the same piece count once.
+- Remastered the HD artwork and thumbnails for Horakhty and VWXYZ-Force.
+- All 15 FMII-Recomp options have English descriptions that explain when they apply, the Smart Drops copy limit, the B/C/D reward fallback, and conversion to StarChips.
+
 ## 0.6.0 - December 7, 2026
 
 - Added 38,052 mixed fusions with a defined result in the review list. The 158 pairs with different results in the original game and the FM2 disc now use the FM2 result.
@@ -11,7 +18,7 @@
 
 - The descriptions of Heart of Clear Water and Obelisk the Tormentor fit in the card view’s eight lines. The FMII-Recomp description in the Mods panel displays accents correctly.
 - Arrows-Hand by Dinothebear is off by default. When enabled, a glove replaces the duel arrows and shows the current rank with stars (S: 3, A: 2, B/C/D: 1).
-- Heart of Clear Water describes its targets with 1,000 ATK or less, the exception for monsters that can use any FMII Equip Card, and protection from destructive attack traps. Gagagigo the Risen, Relinquished, Mystical Beast of Serket, and Obelisk the Tormentor list their Equip compatibility.
+- Heart of Clear Water describes its targets with 1,000 ATK or less, the exception for monsters that can use any FMII Equip Card, and protection from destructive attack traps. Gagagigo the Risen, Relinquished, Mystical Beast of Serket, and Obelisk the Tormentor state that they can use any FMII Equip Card.
 - With Collector, Smart Drops can still draw R, SR and UR variants from the same rank once common cards reach the cap. Only enabled rarities with room for another copy enter the draw.
 - In the trunk, the original card and its R, SR, and UR variants stay together when cards share the same sort value and name key.
 - Deck limits count the original card and its Collector R, SR, and UR variants together. The trunk shows the combined count for cards limited by FMII.
@@ -19,6 +26,7 @@
 - The AI considers United We Stand’s actual bonus and skips equipping it when it would give no ATK or DEF. The AI filter preserves Fusion Helper.
 - Smart Drops is off by default. When enabled, it filters card drops by copy count, can fall back to B/C/D rank and converts exhausted draws into StarChips. Based on Smart Drops + StarChips 1.1.2 by jonasfelix92.
 - Rebuilt the campaign’s HD busts at 4× from the FMII disc sprites, preserving the original poses, speech, and blinking.
+- The Millennium Eye uses the correct artwork again in HD scene 134.
 - The optional duel against Pharaoh Atem is available again after the campaign credits.
 - The selected Palace Challenge opponent enters on the right, alongside the host.
 - The Palace Challenge now requires 40 Free Duel wins against Zorc Necrophades.
@@ -95,7 +103,7 @@
 
 - Removed card frames and palettes imported from the FMII disc. Blue uses Recomp's native Ritual palette. Cards marked for purple use that frame, including B. Skull Dragon. The remaining cards that were orange in FMII use Recomp orange. Blue-Eyes White Dragon uses the default frame.
 - Added 246 optional HD illustrations for expansion cards. HD Textures enables their large artwork and 160 × 128 thumbnails.
-- Added native-resolution versions of the mod's 84 approved scenes. With HD off, these scenes retain the game's layers and effects.
+- Added native-resolution versions of the mod's 84 approved scenes. Turning off HD Textures keeps these scenes and their original layers and effects in place of the US disc backgrounds.
 - Added native-resolution versions of the Forbidden Memories 2 logo and opening hieroglyph panel for use with HD off.
 - Restored all 65 native FMII character sprite banks, including the intermediate animation frames, when HD is off.
 - Adjusted the HD mouth crops for Mahad and Karim to limit changes to the rest of the face. Other character sprites keep their previous artwork.

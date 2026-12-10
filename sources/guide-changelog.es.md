@@ -1,5 +1,12 @@
 # Historial de cambios
 
+## 0.7.0 - 10 de diciembre de 2026
+
+- Obelisk, Ra y Slifer usan por defecto los marcos azul, amarillo y rojo del anime, incluidas las variantes R, SR y UR del complemento actualizado del Coleccionista. Desactiva Molduras dos deuses do anime en Mods > FMII-Recomp > Settings y reinicia para volver a los marcos TCG. La carta ampliada conserva el título y las etiquetas ATK y DFD habituales. Marcos adaptados de TCG Frame Colors de ZET.
+- Exodia vuelve a ganar cuando las cinco piezas distintas están en la mano. Las variantes R, SR y UR del Coleccionista también cuentan. Las variantes de una misma pieza cuentan una sola vez.
+- Se remasterizaron las ilustraciones y miniaturas en HD de Horakhty y VWXYZ-Force.
+- Las 15 opciones de FMII-Recomp tienen descripciones en inglés que explican cuándo se aplican, el límite de copias de Smart Drops, la alternativa de recompensas B/C/D y la conversión a StarChips.
+
 ## 0.6.0 - 7 de diciembre de 2026
 
 - Se añadieron 38.052 fusiones mixtas con resultado definido en la lista revisada. Los 158 pares que daban resultados distintos en el juego original y en la ISO de FM2 ahora usan el resultado de FM2.
@@ -11,7 +18,7 @@
 
 - Las descripciones de Heart of Clear Water y Obelisk the Tormentor caben en las ocho líneas de la carta. El panel de mods muestra correctamente los acentos de la descripción de FMII-Recomp.
 - Arrows-Hand de Dinothebear está desactivado por defecto. Al activarlo, un guante sustituye las flechas del duelo y muestra el rango con estrellas (S: 3, A: 2, B/C/D: 1).
-- Heart of Clear Water describe sus objetivos con 1.000 ATK o menos, la excepción para los monstruos que aceptan cualquier equipo del FMII y la protección contra trampas destructivas de ataque. Gagagigo the Risen, Relinquished, Mystical Beast of Serket y Obelisk the Tormentor indican su compatibilidad.
+- Heart of Clear Water describe sus objetivos con 1.000 ATK o menos, la excepción para los monstruos que aceptan cualquier equipo del FMII y la protección contra trampas destructivas de ataque. Gagagigo the Risen, Relinquished, Mystical Beast of Serket y Obelisk the Tormentor indican que aceptan cualquier Carta de Equipo del FMII.
 - Con el Coleccionista, Smart Drops aún puede sortear copias R, SR y UR del mismo rango cuando las cartas comunes alcanzan el límite. Solo entran las rarezas habilitadas con espacio para otra copia.
 - En el baúl, la carta original y sus variantes R, SR y UR quedan juntas cuando varias cartas empatan y comparten la misma clave de nombre.
 - El límite de copias del mazo suma la carta original y sus versiones R, SR y UR del Coleccionista. El baúl muestra el recuento combinado para las cartas limitadas por el FMII.
@@ -19,6 +26,7 @@
 - La IA considera la bonificación real de United We Stand y evita equiparla si no aumentaría el ATK ni la DEF. El filtro de la IA conserva Fusion Helper.
 - Smart Drops está desactivado de forma predeterminada. Al activarlo, filtra las cartas por cantidad de copias, puede recurrir al rango B/C/D y convierte los sorteos agotados en StarChips. Basado en Smart Drops + StarChips 1.1.2 de jonasfelix92.
 - Reconstruidos a 4× los bustos HD de la campaña a partir de los sprites del disco de FMII, con las poses, el habla y el parpadeo originales.
+- El Ojo del Milenio vuelve a mostrarse con el diseño correcto en la escena 134 en HD.
 - El duelo opcional contra Pharaoh Atem vuelve a estar disponible tras los créditos de la campaña.
 - El rival sorteado en el Desafío del Palacio aparece a la derecha, junto al presentador.
 - El Desafío del Palacio ahora exige 40 victorias en Duelo Libre contra Zorc Necrophades.
@@ -93,7 +101,7 @@
 
 - Se retiraron los marcos y paletas importados del disco de FMII. El azul usa la paleta nativa de Ritual de Recomp. Las cartas marcadas en morado usan ese marco, incluido B. Skull Dragon. Las demás cartas que eran naranjas en FMII usan el naranja de Recomp. Blue-Eyes White Dragon usa el marco predeterminado.
 - Se añadieron 246 ilustraciones HD opcionales para cartas de la expansión. La opción de texturas HD activa las ilustraciones ampliadas y las miniaturas de 160 × 128.
-- Se añadieron versiones en resolución nativa de las 84 escenas aprobadas del mod. Con HD desactivado, las escenas conservan sus capas y efectos.
+- Se añadieron versiones en resolución nativa de las 84 escenas aprobadas del mod. Al desactivar las texturas HD, se conservan esas escenas con sus capas y efectos en lugar de recuperar los fondos del disco estadounidense.
 - Se añadieron versiones en resolución nativa del logotipo de Forbidden Memories 2 y del panel de jeroglíficos de la introducción.
 - Con HD desactivado, se restauraron los 65 bancos nativos de bustos de FMII, incluidos los fotogramas intermedios de animación.
 - Se ajustaron los recortes HD de la boca de Mahad y Karim para limitar los cambios en el resto del rostro. Los demás bustos conservan sus ilustraciones anteriores.
